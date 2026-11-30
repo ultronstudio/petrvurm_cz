@@ -1,11 +1,6 @@
-import { MANUAL_CITIES_CONFIG } from './cities-config';
+import { MANUAL_CITIES_CONFIG, type CityConfigEntry } from './cities-config';
 
-export type CityConfig = {
-  name: string;
-  slug: string;
-  priceCoefficient: number;
-  allowedServices: string[];
-};
+export type CityConfig = CityConfigEntry;
 
 export const CITIES_CONFIG: Record<string, CityConfig> = Object.fromEntries(
   MANUAL_CITIES_CONFIG.map((city) => [city.slug, city]),

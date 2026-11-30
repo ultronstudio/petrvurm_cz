@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllCities, getCityConfig, getServicesForCity, SITE_URL } from '@/site.config';
+import { getAllCities, getCityConfig, getServicesForCity } from '@/site.config';
+import { pageMetadata } from '@/lib/seo';
 import CityServicesClient from '@/components/CityServicesClient/CityServicesClient';
 
 type CityPageProps = {
@@ -22,16 +23,11 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     };
   }
 
-  const title = `IT servis ${city.name} – Petr Vurm`;
-  const description = `Lokální IT servis v ${city.name}: nastavení Wi-Fi, tiskáren, chytrých zařízení a technologické konzultace.`;
-  const url = `${SITE_URL}/it-servis/${city.slug}`;
+  const description = city.availability === 'on-request'
+    ? `IT servis v lokalitě ${city.name} po předchozí domluvě: Wi-Fi, tiskárny, chytré televizory a technické konzultace.`
+    : `IT servis v lokalitě ${city.name}: Wi-Fi, tiskárny, chytré televizory a technické konzultace.`;
 
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'website' },
-  };
+  return pageMetadata({ title: `IT servis ${city.name}`, description, path: `/it-servis/${city.slug}` });
 }
 
 export default async function CityPage({ params }: CityPageProps) {

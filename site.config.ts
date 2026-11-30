@@ -4,6 +4,7 @@ import { getCityConfig, getAllCities, type CityConfig } from './lib/cities';
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://petrvurm.cz';
 
+// Dočasně ručně; nahradí ji lib/navigation.ts v etapě navigace.
 export const STATIC_ROUTES = [
   '/',
   '/o-mne',

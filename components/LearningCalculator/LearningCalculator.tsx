@@ -23,7 +23,8 @@ export default function LearningCalculator() {
     [selectedTopicId],
   );
 
-  const total = selectedTopic ? selectedTopic.price * lessonCount : 0;
+  const price = selectedTopic?.price ?? null;
+  const total = price === null ? null : price * lessonCount;
 
   const mailtoHref = useMemo(() => {
     const subject = encodeURIComponent('Poptávka výuky programování');
@@ -34,7 +35,7 @@ export default function LearningCalculator() {
 
     const modeLabel = mode === 'online' ? 'online' : 'osobně po domluvě';
     const body = encodeURIComponent(
-      `Dobrý den,\n\nmám zájem o individuální výuku:\n\n- Téma: ${selectedTopic.name}\n- Počet lekcí: ${lessonCount}\n- Délka lekce: 60 minut\n- Forma: ${modeLabel}\n- Orientační cena: ${formatCurrency(total)}\n\nProsím o domluvu termínu a upřesnění tématu.\n`,
+      `Dobrý den,\n\nmám zájem o individuální výuku:\n\n- Téma: ${selectedTopic.name}\n- Počet lekcí: ${lessonCount}\n- Délka lekce: 60 minut\n- Forma: ${modeLabel}\n- Orientační cena: ${total === null ? 'upřesním po domluvě' : formatCurrency(total)}\n\nProsím o domluvu termínu a upřesnění tématu.\n`,
     );
 
     return `mailto:kontakt@petrvurm.cz?subject=${subject}&body=${body}`;
@@ -49,7 +50,7 @@ export default function LearningCalculator() {
         <select className={selectClass} value={selectedTopicId ?? ''} onChange={(event) => setSelectedTopicId(event.target.value)}>
           <option value="">Vyberte téma</option>
           {TEACHING_TOPICS.map((topic) => (
-            <option key={topic.id} value={topic.id}>{topic.name} · {formatCurrency(topic.price)}</option>
+            <option key={topic.id} value={topic.id}>{topic.name} · {topic.price === null ? 'cena po domluvě' : formatCurrency(topic.price)}</option>
           ))}
         </select>
       </label>
@@ -70,7 +71,7 @@ export default function LearningCalculator() {
       </div>
       {mode === 'osobne' && <p className="mt-2 text-sm text-white/70">Případnou dopravu domluvíme zvlášť.</p>}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <output className="text-sm text-white/80">{selectedTopic ? `Celkem přibližně ${formatCurrency(total)}` : 'Pro výpočet ceny vyberte téma.'}</output>
+        <output className="text-sm text-white/80">{!selectedTopic ? 'Pro výpočet ceny vyberte téma.' : total === null ? 'Cenu tohoto tématu upřesním po domluvě.' : `Celkem přibližně ${formatCurrency(total)}`}</output>
         <a href={mailtoHref} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-black hover:bg-primary/90">Poptat doučování</a>
       </div>
     </div>
