@@ -1,6 +1,7 @@
 ---
 title: "Shadowless"
 description: "Psychologický horor z pohledu první osoby v Unreal Engine 5."
+schemaType: VideoGame
 category: own
 state: ongoing
 status: "Ve vývoji"

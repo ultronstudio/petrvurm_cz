@@ -1,6 +1,7 @@
 ---
 title: "FakeTube"
 description: "Vlastní video platforma pro nahrávání a sledování videí."
+schemaType: WebApplication
 category: own
 state: discontinued
 status: "Ukončeno v roce 2026"

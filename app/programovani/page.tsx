@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
-import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
+import { BUSINESS_ID, pageGraph, pageMetadata, serviceOffer } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
 const description = 'Programování: weby a aplikace, e-shopy, propojení systémů přes API, automatizace, údržba a revize existujícího kódu.';
@@ -30,9 +30,15 @@ const jsonLd = pageGraph({
       '@type': 'Service',
       '@id': serviceId,
       name: 'Programování',
+      description,
       serviceType: areas.map(([name]) => name),
-      provider: { '@id': PERSON_ID },
+      provider: { '@id': BUSINESS_ID },
       url: `${SITE_URL}/programovani`,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Programování',
+        itemListElement: areas.map(([name, text]) => serviceOffer({ name, description: text })),
+      },
     },
   ],
 });

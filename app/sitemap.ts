@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getProjects } from '@/lib/projects';
+import { sitemapEntries } from '@/lib/structured-data';
 import { getAllCities, SITE_URL, STATIC_ROUTES } from '@/site.config';
 
 function getSitemapMeta(route: string): Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'> {
@@ -18,24 +19,9 @@ function getSitemapMeta(route: string): Pick<MetadataRoute.Sitemap[number], 'cha
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectSlugs = getProjects().filter((project) => project.index).map((project) => project.slug);
-  const blogPosts = getPublishedBlogPosts().filter((post) => post.index);
-  const routes = [
-    ...STATIC_ROUTES,
-    ...projectSlugs.map((slug) => `/projekty/${slug}`),
-    ...getAllCities().map((city) => `/it-servis/${city.slug}`),
-  ];
-
-  const standardRoutes = [...new Set(routes)].map((route) => ({
-    url: `${SITE_URL}${route}`,
-    ...getSitemapMeta(route),
+  return sitemapEntries(STATIC_ROUTES, getProjects(), getAllCities(), getPublishedBlogPosts()).map(({ path, lastModified }) => ({
+    url: `${SITE_URL}${path}`,
+    ...(lastModified ? { lastModified } : {}),
+    ...getSitemapMeta(path),
   }));
-
-  const blogRoutes = blogPosts.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: post.updatedAt ?? post.publishedAt,
-    ...getSitemapMeta(`/blog/${post.slug}`),
-  }));
-
-  return [...standardRoutes, ...blogRoutes];
 }

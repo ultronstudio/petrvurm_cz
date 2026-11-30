@@ -8,7 +8,7 @@ import ShareArticle from '@/components/Blog/ShareArticle';
 import ArticleToc from '@/components/Blog/ArticleToc';
 import { getBlogTableOfContents } from '@/lib/blog-headings';
 import { formatBlogDateTime, getBlogPost, getPublishedBlogPosts, topicToSlug } from '@/lib/blog';
-import { PERSON_ID, WEBSITE_ID, absoluteUrl, serializeJsonLd } from '@/lib/seo';
+import { PERSON_ID, absoluteUrl, pageGraph, serializeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
 type BlogPostPageProps = { params: Promise<{ slug: string }> };
@@ -61,20 +61,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const url = `${SITE_URL}/blog/${post.slug}`;
   const articleId = `${url}#article`;
   const toc = getBlogTableOfContents(post.content);
-  const blogPostJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#page`,
-        url,
-        name: `${post.title} – Petr Vurm`,
-        description: post.excerpt,
-        inLanguage: 'cs-CZ',
-        isPartOf: { '@id': WEBSITE_ID },
-        author: { '@id': PERSON_ID },
-        mainEntity: { '@id': articleId },
-      },
+  const blogPostJsonLd = pageGraph({
+    path: `/blog/${post.slug}`,
+    name: post.title,
+    description: post.excerpt,
+    crumbs: [{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }],
+    mainEntityId: articleId,
+    extra: [
       {
         '@type': post.newsArticle ? ['BlogPosting', 'NewsArticle'] : 'BlogPosting',
         '@id': articleId,
@@ -94,10 +87,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         inLanguage: 'cs-CZ',
         author: { '@id': PERSON_ID },
         publisher: { '@id': PERSON_ID },
+        isPartOf: { '@id': `${SITE_URL}/blog#blog` },
         mainEntityOfPage: { '@id': `${url}#page` },
       },
     ],
-  };
+  });
 
   return (
     <section className="py-10 md:py-16">

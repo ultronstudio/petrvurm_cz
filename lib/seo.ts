@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/site.config';
 import { IDENTITY, SOCIAL_LINKS } from '@/lib/identity';
+import type { PriceSpec } from '@/lib/pricing';
+import { getLicenseUrl, type Project } from '@/lib/projects';
+import { priceSpecification, projectEntity } from '@/lib/structured-data';
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+export const SERVICES_CATALOG_ID = `${SITE_URL}/#services`;
+export const PRICING_CATALOG_ID = `${SITE_URL}/cenik#catalog`;
+export const CONTACT_ID = `${SITE_URL}/#contact`;
+export const serviceEntityId = (path: string) => `${absoluteUrl(path)}#service`;
 
 export const SOCIAL_PROFILES = SOCIAL_LINKS.map((link) => link.href);
 
@@ -68,11 +76,11 @@ export const personJsonLd = {
   givenName: IDENTITY.givenName,
   familyName: IDENTITY.familyName,
   url: SITE_URL,
-  mainEntityOfPage: `${SITE_URL}/o-mne`,
+  mainEntityOfPage: { '@id': `${SITE_URL}/o-mne#page` },
   image: absoluteUrl(IDENTITY.portrait),
   jobTitle: IDENTITY.jobTitle,
   description: `Programátor a poskytovatel IT služeb. Programování se věnuje od roku ${IDENTITY.programmingSince}, od roku ${IDENTITY.businessSince} podniká.`,
-  email: `mailto:${IDENTITY.email}`,
+  email: IDENTITY.email,
   telephone: IDENTITY.phone,
   identifier: {
     '@type': 'PropertyValue',
@@ -97,11 +105,28 @@ export const personJsonLd = {
   ],
   contactPoint: {
     '@type': 'ContactPoint',
+    '@id': CONTACT_ID,
     contactType: 'customer service',
     email: IDENTITY.email,
     telephone: IDENTITY.phone,
     availableLanguage: 'cs',
   },
+} as const;
+
+/** Podnikatelská činnost fyzické osoby, nikoliv fiktivní agentura či provozovna. */
+export const businessJsonLd = {
+  '@type': 'Organization',
+  '@id': BUSINESS_ID,
+  name: IDENTITY.name,
+  legalName: IDENTITY.name,
+  url: SITE_URL,
+  description: `Samostatný poskytovatel IT služeb, programování, výuky a kybernetické bezpečnosti. Podniká od roku ${IDENTITY.businessSince}.`,
+  identifier: personJsonLd.identifier,
+  founder: { '@id': PERSON_ID },
+  email: IDENTITY.email,
+  telephone: IDENTITY.phone,
+  contactPoint: { '@id': CONTACT_ID },
+  hasOfferCatalog: [{ '@id': SERVICES_CATALOG_ID }, { '@id': PRICING_CATALOG_ID }],
 } as const;
 
 export const websiteJsonLd = {
@@ -113,8 +138,45 @@ export const websiteJsonLd = {
   inLanguage: 'cs-CZ',
   author: { '@id': PERSON_ID },
   publisher: { '@id': PERSON_ID },
-  about: { '@id': PERSON_ID },
+  about: [{ '@id': PERSON_ID }, { '@id': BUSINESS_ID }],
 } as const;
+
+type ServiceOfferInput = {
+  name: string;
+  description?: string;
+  id?: string;
+  serviceType?: string;
+  price?: PriceSpec;
+  priceNote?: string;
+  areaServed?: Record<string, unknown>;
+  audience?: string;
+};
+
+/** Nabídky vycházejí ze stejných dat jako viditelné tabulky; neznámou cenu nedoplňujeme. */
+export function serviceOffer({ name, description, id, serviceType, price, priceNote, areaServed, audience }: ServiceOfferInput) {
+  return {
+    '@type': 'Offer',
+    seller: { '@id': BUSINESS_ID },
+    description: priceNote || undefined,
+    itemOffered: {
+      '@type': 'Service',
+      '@id': id,
+      name,
+      description: description || undefined,
+      serviceType,
+      provider: { '@id': BUSINESS_ID },
+      areaServed,
+      audience: audience ? { '@type': 'Audience', audienceType: audience } : undefined,
+    },
+    priceSpecification: price ? priceSpecification(price) : undefined,
+  };
+}
+
+export function projectJsonLd(project: Project, detail = false) {
+  return projectEntity(project, SITE_URL, PERSON_ID, detail, getLicenseUrl(project.licence));
+}
+
+export { priceSpecification };
 
 type BreadcrumbItem = {
   name: string;

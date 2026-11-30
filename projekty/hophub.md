@@ -1,6 +1,7 @@
 ---
 title: "HopHub"
 description: "Rozšíření pro internetový prohlížeč upravující vzhled GitHubu."
+schemaType: SoftwareApplication
 category: experimental
 state: completed
 status: "Dokončeno"

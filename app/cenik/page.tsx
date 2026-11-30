@@ -5,18 +5,11 @@ import { ALL_SERVICES } from '@/lib/services';
 import { BASE_HOURLY_RATE, PRICE_ON_REQUEST, formatPrice, formatPriceSpec } from '@/lib/pricing';
 import { TEACHING_TOPICS } from '@/lib/teaching';
 import { IDENTITY } from '@/lib/identity';
-import { pageGraph, pageMetadata } from '@/lib/seo';
+import { PRICING_CATALOG_ID, absoluteUrl, pageGraph, pageMetadata, serviceOffer } from '@/lib/seo';
 
 const description = `Ceník: programování ${BASE_HOURLY_RATE} Kč za hodinu, IT servis, výuka a technické konzultace. Neověřené ceny jsou uvedeny jako individuální.`;
 
 export const metadata = pageMetadata({ title: 'Ceník', description, path: '/cenik' });
-
-const jsonLd = pageGraph({
-  path: '/cenik',
-  name: 'Ceník',
-  description,
-  crumbs: [{ name: 'Ceník', path: '/cenik' }],
-});
 
 const hourly = formatPriceSpec({ amount: BASE_HOURLY_RATE, unit: 'h' });
 
@@ -47,6 +40,59 @@ const events: PriceRow[] = [
   ['Přednášky a workshopy', PRICE_ON_REQUEST, 'Záleží na místě a počtu účastníků.'],
   ['Veřejně prospěšné akce', 'po dohodě', 'Knihovny a neziskové organizace: možná i spolupráce bez honoráře.'],
 ];
+
+const jsonLd = pageGraph({
+  path: '/cenik',
+  name: 'Ceník',
+  description,
+  type: 'CollectionPage',
+  crumbs: [{ name: 'Ceník', path: '/cenik' }],
+  mainEntityId: PRICING_CATALOG_ID,
+  extra: [{
+    '@type': 'OfferCatalog',
+    '@id': PRICING_CATALOG_ID,
+    name: 'Ceník',
+    itemListElement: [
+      {
+        '@type': 'OfferCatalog',
+        name: 'Programování a technické práce',
+        itemListElement: programming.map(([name, price, note], index) => serviceOffer({
+          name, description: note,
+          price: index === 0 ? { amount: BASE_HOURLY_RATE, unit: 'h' } : undefined,
+          priceNote: index === 0 ? undefined : price,
+        })),
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'IT servis a správa IT',
+        itemListElement: itService.map(([name, price, note]) => {
+          const service = Object.values(ALL_SERVICES).find((item) => item.title === name);
+          return serviceOffer({
+            name, description: note,
+            id: service ? absoluteUrl('/it-servis') + '#service-' + service.id : undefined,
+            price: service?.price,
+            priceNote: service ? 'Dojezd a hardware se účtují zvlášť.' : price,
+          });
+        }),
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Individuální výuka',
+        itemListElement: TEACHING_TOPICS.map((topic) => serviceOffer({
+          id: absoluteUrl('/vyuka') + '#teaching-' + topic.id,
+          name: topic.name,
+          price: topic.price === null ? undefined : { amount: topic.price, unit: '60 min' },
+          priceNote: topic.price === null ? 'po domluvě' : undefined,
+        })),
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Přednášky a workshopy',
+        itemListElement: events.map(([name, price, note]) => serviceOffer({ name, description: note, priceNote: price })),
+      },
+    ],
+  }],
+});
 
 const withNote = (rows: PriceRow[]) =>
   rows.map(([name, price, note]) => [

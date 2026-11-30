@@ -11,6 +11,7 @@ const jsonLd = pageGraph({
   path: '/osobni',
   name: 'Osobní',
   description,
+  type: 'CollectionPage',
   crumbs: [{ name: 'Osobní', path: '/osobni' }],
 });
 

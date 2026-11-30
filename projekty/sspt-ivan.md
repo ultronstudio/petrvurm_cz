@@ -1,6 +1,7 @@
 ---
 title: "Ivan"
 description: "Nástroj pro přípravu zasedacího pořádku celostátní matematické soutěže."
+schemaType: SoftwareApplication
 category: school
 state: completed
 status: "Dokončeno"

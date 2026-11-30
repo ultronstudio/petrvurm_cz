@@ -3,7 +3,7 @@ import { SITE_URL, type CityConfig, type Service } from '@/site.config';
 import { calculateLocalServicePrice, formatPrice, formatPriceSpec } from '@/lib/pricing';
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
-import { PERSON_ID, pageGraph } from '@/lib/seo';
+import { BUSINESS_ID, pageGraph, serviceOffer } from '@/lib/seo';
 
 interface CityServicesProps {
   city: string;
@@ -24,27 +24,16 @@ function getTravelCell(service: Service, cityConfig: CityConfig): string {
   return surcharge > 0 ? `+ ${formatPrice(surcharge)}` : 'v ceně';
 }
 
-function getPriceSpecification(service: Service, cityConfig: CityConfig) {
-  const price = service.price.unit ? service.price.amount : service.price.amount + getDistanceSurcharge(service, cityConfig);
-
-  if (service.price.from) {
-    return { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'CZK' };
-  }
-  if (service.price.unit === 'h') {
-    return { '@type': 'UnitPriceSpecification', price, priceCurrency: 'CZK', unitCode: 'HUR', unitText: 'hodina' };
-  }
-  return { '@type': 'PriceSpecification', price, priceCurrency: 'CZK' };
-}
-
 export default function CityServicesClient({ city, services, cityConfig }: CityServicesProps) {
   const path = `/it-servis/${cityConfig.slug}`;
   const serviceId = `${SITE_URL}${path}#service`;
   const onRequest = cityConfig.availability === 'on-request';
+  const description = `IT servis v lokalitě ${city}${onRequest ? ' po předchozí domluvě' : ''}: domácí síť, Mesh Wi-Fi, tiskárny, chytré televizory a technické konzultace.`;
 
   const jsonLd = pageGraph({
     path,
     name: `IT servis – ${city}`,
-    description: `IT servis v lokalitě ${city}: domácí síť, Mesh Wi-Fi, tiskárny, chytré televizory a technické konzultace.`,
+    description,
     crumbs: [
       { name: 'IT servis a správa IT', path: '/it-servis' },
       { name: city, path },
@@ -55,22 +44,20 @@ export default function CityServicesClient({ city, services, cityConfig }: CityS
         '@type': 'Service',
         '@id': serviceId,
         name: `IT servis – ${city}`,
+        description,
+        providerMobility: 'dynamic',
         serviceType: 'IT servis',
         url: `${SITE_URL}${path}`,
-        provider: { '@id': PERSON_ID },
+        provider: { '@id': BUSINESS_ID },
         areaServed: { '@type': 'Place', name: city },
-        offers: services.map((service) => ({
-          '@type': 'Offer',
-          seller: { '@id': PERSON_ID },
-          itemOffered: {
-            '@type': 'Service',
-            name: service.title,
-            description: service.description,
-            serviceType: service.category,
-            provider: { '@id': PERSON_ID },
-            areaServed: { '@type': 'Place', name: city },
-          },
-          priceSpecification: getPriceSpecification(service, cityConfig),
+        offers: services.map((service) => serviceOffer({
+          id: `${SITE_URL}${path}#service-${service.id}`,
+          name: service.title,
+          description: service.description,
+          serviceType: service.category,
+          areaServed: { '@type': 'Place', name: city },
+          price: service.price,
+          priceNote: `Cena práce; dojezd: ${getTravelCell(service, cityConfig)}.`,
         })),
       },
     ],

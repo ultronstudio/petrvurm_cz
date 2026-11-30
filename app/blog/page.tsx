@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getPublishedBlogPosts, formatBlogDate, topicToSlug } from '@/lib/blog';
-import { PERSON_ID, WEBSITE_ID, breadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { PERSON_ID, pageGraph, serializeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
 type BlogSearchParams = Promise<{
@@ -44,30 +44,33 @@ export default async function BlogPage({ searchParams }: { searchParams: BlogSea
       return sort === 'asc' ? difference : -difference;
     });
 
-  const blogJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Blog',
-        '@id': `${SITE_URL}/blog#blog`,
-        url: `${SITE_URL}/blog`,
-        name: 'Blog – Petr Vurm',
-        description: 'Články Petra Vurma o webovém vývoji, programování a technologiích.',
-        inLanguage: 'cs-CZ',
-        isPartOf: { '@id': WEBSITE_ID },
-        author: { '@id': PERSON_ID },
-        blogPost: allPosts.map((post) => ({ '@id': `${SITE_URL}/blog/${post.slug}#article` })),
-        breadcrumb: { '@id': `${SITE_URL}/blog#breadcrumb` },
-      },
-      {
-        ...breadcrumbJsonLd([
-          { name: 'Petr Vurm', path: '/' },
-          { name: 'Blog', path: '/blog' },
-        ]),
-        '@id': `${SITE_URL}/blog#breadcrumb`,
-      },
-    ],
-  };
+  const blogId = `${SITE_URL}/blog#blog`;
+  const blogJsonLd = pageGraph({
+    path: '/blog',
+    name: 'Blog',
+    description: 'Články Petra Vurma o webovém vývoji, programování a technologiích.',
+    type: 'CollectionPage',
+    crumbs: [{ name: 'Blog', path: '/blog' }],
+    mainEntityId: blogId,
+    extra: [{
+      '@type': 'Blog',
+      '@id': blogId,
+      url: `${SITE_URL}/blog`,
+      name: 'Blog – Petr Vurm',
+      description: 'Články Petra Vurma o webovém vývoji, programování a technologiích.',
+      inLanguage: 'cs-CZ',
+      author: { '@id': PERSON_ID },
+      publisher: { '@id': PERSON_ID },
+      mainEntityOfPage: { '@id': `${SITE_URL}/blog#page` },
+      blogPost: posts.map((post) => ({
+        '@type': post.newsArticle ? ['BlogPosting', 'NewsArticle'] : 'BlogPosting',
+        '@id': `${SITE_URL}/blog/${post.slug}#article`,
+        url: `${SITE_URL}/blog/${post.slug}`,
+        headline: post.title,
+        datePublished: post.publishedAt,
+      })),
+    }],
+  });
 
   return (
     <section className="py-14 md:py-16">

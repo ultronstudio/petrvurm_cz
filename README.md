@@ -81,6 +81,10 @@ Citlivé hodnoty se spravují ve Vercel Environment Variables, nikoli v GitHub r
 
 Nový soubor `projekty/<slug>.md`. Povinné je `title`, `description` a `category` (`commercial`, `own`, `school`, `open-source`, `experimental`). Volitelně `state` (`ongoing`, `completed`, `discontinued`), `status` (textový popis), `role`, `authorship` (`author` nebo `contributor`), `technologies`, `website`, `previewImage`, `featured`, `order`. Neplatné hodnoty ukončí build s chybou. Uvádějte jen doložitelné údaje.
 
+Volitelné `schemaType` určuje typ JSON-LD (`CreativeWork` jako výchozí, `SoftwareApplication`, `MobileApplication`, `WebApplication`, `VideoGame` nebo `SoftwareSourceCode`). U zveřejněného zdrojového kódu použijte `codeRepository` (HTTPS odkaz) a `programmingLanguages` (seznam skutečných jazyků). Repozitář se zobrazí v detailu projektu. `created` a `updated` se propíšou do JSON-LD, pokud obsahují přesné datum. Pouze `updated` se případně použije jako `lastmod` v sitemapě.
+
+Sitemap vzniká automaticky ze statické navigace, publikovaných projektů, lokalit a publikovaných článků. Příznak `index: false` vylučuje stránku ze sitemapy a nastavuje `noindex`; `listed: false` samo o sobě indexaci neurčuje. `npm test` ověřuje generátor a `npm run check:site` srovnává běžící sitemapu se zdrojovými daty a kontroluje typy JSON-LD.
+
 ## Přidání článku na blog
 
 Vytvořte nový `.md` soubor přímo ve složce `blog/`. Název souboru může být libovolný; výslednou URL určuje povinné pole `slug`. Kompletní vzor je v `blog/_template.md`.

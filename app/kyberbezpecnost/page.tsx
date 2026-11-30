@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
-import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
+import { BUSINESS_ID, pageGraph, pageMetadata, serviceOffer } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
 const description = 'Kybernetická bezpečnost: kontrola zabezpečení webových aplikací a zdrojového kódu, základní zabezpečení serverů, počítačů a sítí, prevence internetových podvodů.';
@@ -31,9 +31,15 @@ const jsonLd = pageGraph({
       '@type': 'Service',
       '@id': serviceId,
       name: 'Kybernetická bezpečnost',
+      description,
       serviceType: ['Kontrola zabezpečení webových aplikací', 'Revize zdrojového kódu', 'Základní zabezpečení serverů', 'Prevence internetových podvodů', 'Bezpečnostní konzultace'],
-      provider: { '@id': PERSON_ID },
+      provider: { '@id': BUSINESS_ID },
       url: `${SITE_URL}/kyberbezpecnost`,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Kybernetická bezpečnost',
+        itemListElement: areas.filter(([name]) => name !== 'Vlastní projekty').map(([name, text]) => serviceOffer({ name, description: typeof text === 'string' ? text : undefined })),
+      },
     },
   ],
 });

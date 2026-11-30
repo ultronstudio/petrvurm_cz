@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import type { ProjectSchemaType } from './structured-data';
 
 /**
  * Jednotný zdroj projektů. Čte a validuje projekty/*.md, ze kterých se generuje
@@ -41,6 +42,9 @@ export type Project = {
   listed: boolean;
   previewImage: string;
   technologies: string[];
+  schemaType: ProjectSchemaType;
+  codeRepository: string;
+  programmingLanguages: string[];
   website: string;
   created: string;
   updated: string;
@@ -96,10 +100,31 @@ function parseAuthorship(data: Frontmatter, file: string): Project['authorship']
   return authorship;
 }
 
-function parseTechnologies(data: Frontmatter, file: string): string[] {
-  const technologies = data.technologies ?? [];
-  if (!Array.isArray(technologies) || technologies.some((item) => typeof item !== 'string')) fail(file, 'pole „technologies“ musí být seznam textů.');
-  return technologies as string[];
+function parseTextList(data: Frontmatter, key: string, file: string): string[] {
+  const values = data[key] ?? [];
+  if (!Array.isArray(values) || values.some((item) => typeof item !== 'string' || !item.trim())) fail(file, `pole „${key}“ musí být seznam neprázdných textů.`);
+  return [...new Set((values as string[]).map((value) => value.trim()))];
+}
+
+function parseSchemaType(data: Frontmatter, file: string): ProjectSchemaType {
+  const value = stringValue(data, 'schemaType', file) || 'CreativeWork';
+  const allowed: Record<ProjectSchemaType, true> = {
+    CreativeWork: true, SoftwareApplication: true, MobileApplication: true,
+    WebApplication: true, VideoGame: true, SoftwareSourceCode: true,
+  };
+  if (!Object.prototype.hasOwnProperty.call(allowed, value)) fail(file, `neznámý schemaType „${value}“.`);
+  return value as ProjectSchemaType;
+}
+
+function parseCodeRepository(data: Frontmatter, file: string): string {
+  const value = stringValue(data, 'codeRepository', file);
+  if (value) {
+    try {
+      if (new URL(value).protocol === 'https:') return value;
+    } catch { /* neplatná URL */ }
+    fail(file, 'pole „codeRepository“ musí být platná HTTPS adresa.');
+  }
+  return '';
 }
 
 function parsePreviewImage(data: Frontmatter, file: string): string {
@@ -135,7 +160,10 @@ function parseProject(file: string): (Project & { published: boolean }) {
     listed: boolValue(data, 'listed', true, file),
     published: boolValue(data, 'published', true, file),
     previewImage: parsePreviewImage(data, file),
-    technologies: parseTechnologies(data, file),
+    technologies: parseTextList(data, 'technologies', file),
+    schemaType: parseSchemaType(data, file),
+    codeRepository: parseCodeRepository(data, file),
+    programmingLanguages: parseTextList(data, 'programmingLanguages', file),
     website: parseWebsite(data, file),
     created: stringValue(data, 'created', file),
     updated: stringValue(data, 'updated', file),
