@@ -40,6 +40,10 @@ test('typ a identita projektu jsou stejné ve výpisu i na detailu, autorství o
     assert.equal(Boolean(detail.contributor), project.authorship === 'contributor');
   }
   assert.equal(getProject('bacha').schemaType, 'MobileApplication');
+  const bacha = projectEntity(getProject('bacha'), origin, person, true);
+  assert.equal(bacha.applicationCategory, 'Bezpečnostní aplikace');
+  assert.equal(bacha.operatingSystem, undefined);
+  assert.equal(bacha.softwareVersion, undefined);
   assert.equal(getProject('shadowless').schemaType, 'VideoGame');
   assert.equal(getProject('faketube').schemaType, 'WebApplication');
   const twitch = projectEntity(getProject('twitch-chatbot-red-light-green-light'), origin, person, true);

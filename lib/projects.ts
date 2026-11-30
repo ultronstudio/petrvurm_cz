@@ -45,6 +45,9 @@ export type Project = {
   schemaType: ProjectSchemaType;
   codeRepository: string;
   programmingLanguages: string[];
+  operatingSystems: string[];
+  applicationCategory: string;
+  softwareVersion: string;
   website: string;
   created: string;
   updated: string;
@@ -164,6 +167,9 @@ function parseProject(file: string): (Project & { published: boolean }) {
     schemaType: parseSchemaType(data, file),
     codeRepository: parseCodeRepository(data, file),
     programmingLanguages: parseTextList(data, 'programmingLanguages', file),
+    operatingSystems: parseTextList(data, 'operatingSystems', file),
+    applicationCategory: stringValue(data, 'applicationCategory', file),
+    softwareVersion: stringValue(data, 'softwareVersion', file),
     website: parseWebsite(data, file),
     created: stringValue(data, 'created', file),
     updated: stringValue(data, 'updated', file),

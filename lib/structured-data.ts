@@ -41,10 +41,14 @@ type ProjectSchemaData = {
   updated: string;
   codeRepository: string;
   programmingLanguages: string[];
+  operatingSystems: string[];
+  applicationCategory: string;
+  softwareVersion: string;
 };
 
 export function projectEntity(project: ProjectSchemaData, siteUrl: string, personId: string, detail = false, license?: string) {
   const url = siteUrl + '/projekty/' + project.slug;
+  const software = ['SoftwareApplication', 'MobileApplication', 'WebApplication', 'VideoGame'].includes(project.schemaType);
   return {
     '@type': project.schemaType,
     '@id': url + '#project',
@@ -60,6 +64,11 @@ export function projectEntity(project: ProjectSchemaData, siteUrl: string, perso
       dateCreated: schemaDate(project.created),
       dateModified: schemaDate(project.updated),
       license,
+      ...(software ? {
+        applicationCategory: project.applicationCategory || undefined,
+        operatingSystem: project.operatingSystems.length ? project.operatingSystems : undefined,
+        softwareVersion: project.softwareVersion || undefined,
+      } : {}),
       ...(project.schemaType === 'SoftwareSourceCode' ? {
         codeRepository: project.codeRepository || undefined,
         programmingLanguage: project.programmingLanguages.length ? project.programmingLanguages : undefined,
