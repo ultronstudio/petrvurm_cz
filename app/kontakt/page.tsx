@@ -1,72 +1,55 @@
-import { SITE_URL } from '@/site.config';
-import { PERSON_ID, WEBSITE_ID, breadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import JsonLd from '@/components/Ui/JsonLd';
+import Table from '@/components/Ui/Table';
+import { IDENTITY, REQUEST_TYPES, mailto } from '@/lib/identity';
+import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
 
-const breadcrumbId = `${SITE_URL}/kontakt#breadcrumb`;
-const contactJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ContactPage',
-      '@id': `${SITE_URL}/kontakt#page`,
-      url: `${SITE_URL}/kontakt`,
-      name: 'Kontakt – Petr Vurm',
-      description: 'Kontaktní údaje Petra Vurma pro poptávky webů, aplikací a softwaru.',
-      inLanguage: 'cs-CZ',
-      isPartOf: { '@id': WEBSITE_ID },
-      mainEntity: { '@id': PERSON_ID },
-      breadcrumb: { '@id': breadcrumbId },
-    },
-    {
-      ...breadcrumbJsonLd([
-        { name: 'Petr Vurm', path: '/' },
-        { name: 'Kontakt', path: '/kontakt' },
-      ]),
-      '@id': breadcrumbId,
-    },
-  ],
-};
+const description = 'Kontakt na Petra Vurma: e-mail a telefon pro poptávky programování, IT servisu, správy IT, kybernetické bezpečnosti, výuky, přednášek a workshopů.';
+
+export const metadata = pageMetadata({ title: 'Kontakt', description, path: '/kontakt' });
+
+const jsonLd = pageGraph({
+  path: '/kontakt',
+  name: 'Kontakt',
+  description,
+  type: 'ContactPage',
+  crumbs: [{ name: 'Kontakt', path: '/kontakt' }],
+  mainEntityId: PERSON_ID,
+});
 
 export default function Kontakt() {
   return (
-    <section className="py-14 md:py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactJsonLd) }} />
-      <div className="container mx-auto max-w-4xl px-4 md:px-6">
-        <header className="max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Kontakt</h1>
-          <p className="mt-4 leading-7 text-white/70">Stačí pár vět o tom, co potřebujete. Pokud už existuje web, aplikace nebo zadání, přidejte odkaz.</p>
-        </header>
+    <div className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+      <JsonLd data={jsonLd} />
+      <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Kontakt</h1>
+      <p className="mt-4 leading-7 text-white/70">
+        Pro první kontakt je nejvhodnější e-mail. Telefon je vhodný pro krátkou domluvu nebo navazující hovor.
+      </p>
 
-        <div className="mt-10 border-b border-white/10">
-          <section className="grid gap-3 border-t border-white/10 py-6 sm:grid-cols-[9rem_1fr]">
-            <h2 className="font-semibold">E-mail</h2>
-            <div>
-              <a href="mailto:kontakt@petrvurm.cz?subject=Poptávka%20projektu" className="text-lg text-primary hover:underline">kontakt@petrvurm.cz</a>
-              <p className="mt-2 text-sm leading-6 text-white/60">Nejlepší pro první zprávu, odkazy a podklady.</p>
-            </div>
-          </section>
-          <section className="grid gap-3 border-t border-white/10 py-6 sm:grid-cols-[9rem_1fr]">
-            <h2 className="font-semibold">Telefon</h2>
-            <div>
-              <a href="tel:+420732361259" className="text-lg text-white hover:text-primary">+420 732 361 259</a>
-              <p className="mt-2 text-sm leading-6 text-white/60">Pro krátkou domluvu nebo navazující hovor.</p>
-            </div>
-          </section>
+      <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-y border-white/10 py-5">
+        <dt className="text-white/50">E-mail</dt>
+        <dd><a href={mailto()} className="text-lg text-primary hover:underline">{IDENTITY.email}</a></dd>
+        <dt className="text-white/50">Telefon</dt>
+        <dd><a href={`tel:${IDENTITY.phone}`} className="text-lg text-white hover:text-primary">{IDENTITY.phoneDisplay}</a></dd>
+      </dl>
+
+      <section className="mt-10" aria-labelledby="typy-pozadavku">
+        <h2 id="typy-pozadavku" className="text-2xl font-bold">Co do e-mailu napsat</h2>
+        <p className="mt-3 leading-7 text-white/70">Odkaz u názvu oblasti otevře e-mail s předvyplněným předmětem.</p>
+        <div className="mt-4">
+          <Table
+            caption="Typy požadavků a doporučené údaje"
+            columns={['Oblast', 'Co uvést']}
+            rows={REQUEST_TYPES.map((type) => [
+              <a key={type.name} href={mailto(type.name)} className="text-primary hover:underline">{type.name}</a>,
+              type.hint,
+            ])}
+          />
         </div>
+      </section>
 
-        <section className="mt-9 max-w-2xl">
-          <h2 className="text-2xl font-bold">Co se hodí napsat</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-white/70">
-            <li>co má web nebo aplikace dělat,</li>
-            <li>pro koho je určená,</li>
-            <li>co je pro první verzi nejdůležitější,</li>
-            <li>případný termín nebo rozpočet, pokud ho už znáte.</li>
-          </ul>
-        </section>
-
-        <div className="mt-10 border-t border-white/10 pt-7 text-sm text-white/60">
-          <p><strong className="text-white/80">Petr Vurm</strong> · IČ: 21180164 · neplátce DPH</p>
-        </div>
-      </div>
-    </section>
+      <p className="mt-10 text-sm text-white/60">
+        <strong className="text-white/80">{IDENTITY.name}</strong> · IČ: {IDENTITY.ico} · {IDENTITY.vatStatus}
+      </p>
+    </div>
   );
 }
