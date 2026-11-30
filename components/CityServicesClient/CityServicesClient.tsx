@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { SITE_URL, type CityConfig, type Service } from '@/site.config';
-import { calculateLocalServicePrice, formatPrice } from '@/lib/pricing';
-import { PERSON_ID, WEBSITE_ID, breadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { calculateLocalServicePrice, formatPrice, formatPriceSpec } from '@/lib/pricing';
+import JsonLd from '@/components/Ui/JsonLd';
+import Table from '@/components/Ui/Table';
+import { PERSON_ID, pageGraph } from '@/lib/seo';
 
 interface CityServicesProps {
   city: string;
@@ -9,70 +11,54 @@ interface CityServicesProps {
   cityConfig: CityConfig;
 }
 
-function getDisplayPrice(service: Service, coefficient: number): string {
-  if (coefficient === 1) return service.basePriceText;
-
-  const price = formatPrice(calculateLocalServicePrice(service.basePrice, coefficient));
-  return service.basePriceText.startsWith('od ') ? `od ${price}` : price;
+/** Příplatek za vzdálenost u služeb s pevnou cenou. Hodinové služby a lokality po domluvě nemají příplatek v ceníku. */
+function getDistanceSurcharge(service: Service, cityConfig: CityConfig): number {
+  if (service.price.unit || cityConfig.availability === 'on-request') return 0;
+  return calculateLocalServicePrice(service.price.amount, cityConfig.priceCoefficient) - service.price.amount;
 }
 
-function getPriceSpecification(service: Service, coefficient: number) {
-  const price = calculateLocalServicePrice(service.basePrice, coefficient);
+function getTravelCell(service: Service, cityConfig: CityConfig): string {
+  if (cityConfig.availability === 'on-request') return 'po domluvě';
+  if (service.price.unit) return cityConfig.priceCoefficient > 1 ? 'po domluvě' : 'v ceně';
+  const surcharge = getDistanceSurcharge(service, cityConfig);
+  return surcharge > 0 ? `+ ${formatPrice(surcharge)}` : 'v ceně';
+}
 
-  if (service.basePriceText.startsWith('od ')) {
-    return {
-      '@type': 'PriceSpecification',
-      minPrice: price,
-      priceCurrency: 'CZK',
-    };
+function getPriceSpecification(service: Service, cityConfig: CityConfig) {
+  const price = service.price.unit ? service.price.amount : service.price.amount + getDistanceSurcharge(service, cityConfig);
+
+  if (service.price.from) {
+    return { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'CZK' };
   }
-
-  if (service.basePriceText.includes('/ h')) {
-    return {
-      '@type': 'UnitPriceSpecification',
-      price,
-      priceCurrency: 'CZK',
-      unitText: 'hodina',
-    };
+  if (service.price.unit === 'h') {
+    return { '@type': 'UnitPriceSpecification', price, priceCurrency: 'CZK', unitCode: 'HUR', unitText: 'hodina' };
   }
-
-  return {
-    '@type': 'PriceSpecification',
-    price,
-    priceCurrency: 'CZK',
-  };
+  return { '@type': 'PriceSpecification', price, priceCurrency: 'CZK' };
 }
 
 export default function CityServicesClient({ city, services, cityConfig }: CityServicesProps) {
-  const url = `${SITE_URL}/it-servis/${cityConfig.slug}`;
-  const breadcrumbId = `${url}#breadcrumb`;
-  const serviceId = `${url}#service`;
-  const cityServiceJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#page`,
-        url,
-        name: `IT servis ${city} – Petr Vurm`,
-        description: `Lokální IT servis v lokalitě ${city}: domácí síť, Mesh Wi-Fi, tiskárny, chytré TV a technologická konzultace.`,
-        inLanguage: 'cs-CZ',
-        isPartOf: { '@id': WEBSITE_ID },
-        author: { '@id': PERSON_ID },
-        mainEntity: { '@id': serviceId },
-        breadcrumb: { '@id': breadcrumbId },
-      },
+  const path = `/it-servis/${cityConfig.slug}`;
+  const serviceId = `${SITE_URL}${path}#service`;
+  const onRequest = cityConfig.availability === 'on-request';
+
+  const jsonLd = pageGraph({
+    path,
+    name: `IT servis – ${city}`,
+    description: `IT servis v lokalitě ${city}: domácí síť, Mesh Wi-Fi, tiskárny, chytré televizory a technické konzultace.`,
+    crumbs: [
+      { name: 'IT servis a správa IT', path: '/it-servis' },
+      { name: city, path },
+    ],
+    mainEntityId: serviceId,
+    extra: [
       {
         '@type': 'Service',
         '@id': serviceId,
         name: `IT servis – ${city}`,
-        serviceType: 'Lokální IT servis',
-        url,
+        serviceType: 'IT servis',
+        url: `${SITE_URL}${path}`,
         provider: { '@id': PERSON_ID },
-        areaServed: {
-          '@type': 'Place',
-          name: city,
-        },
+        areaServed: { '@type': 'Place', name: city },
         offers: services.map((service) => ({
           '@type': 'Offer',
           seller: { '@id': PERSON_ID },
@@ -84,50 +70,43 @@ export default function CityServicesClient({ city, services, cityConfig }: CityS
             provider: { '@id': PERSON_ID },
             areaServed: { '@type': 'Place', name: city },
           },
-          priceSpecification: getPriceSpecification(service, cityConfig.priceCoefficient),
+          priceSpecification: getPriceSpecification(service, cityConfig),
         })),
       },
-      {
-        ...breadcrumbJsonLd([
-          { name: 'Petr Vurm', path: '/' },
-          { name: 'Lokální IT servis', path: '/it-servis' },
-          { name: city, path: `/it-servis/${cityConfig.slug}` },
-        ]),
-        '@id': breadcrumbId,
-      },
     ],
-  };
+  });
 
   return (
-    <div className="text-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(cityServiceJsonLd) }} />
-      <header className="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-16">
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">IT servis – {city}</h1>
-        <p className="mt-4 max-w-2xl leading-7 text-white/70">Pomoc s domácí sítí, připojením zařízení a běžným nastavením techniky.</p>
-        {cityConfig.priceCoefficient > 1 && <p className="mt-3 text-sm text-white/50">U této lokality se cena výjezdu upravuje podle vzdálenosti.</p>}
-      </header>
+    <div className="mx-auto max-w-3xl px-4 py-10 text-white md:px-6 md:py-14">
+      <JsonLd data={jsonLd} />
+      <h1 className="text-3xl font-bold tracking-tight md:text-4xl">IT servis – {city}</h1>
+      <p className="mt-4 leading-7 text-white/70">
+        {onRequest
+          ? `Do lokality ${city} jezdím jen po předchozí domluvě, dojezd a jeho cenu domluvíme předem.`
+          : `V lokalitě ${city} vám pomohu s domácí sítí, připojením zařízení a běžným nastavením techniky. Termín domluvíme předem.`}
+      </p>
 
-      <section className="mx-auto max-w-4xl border-t border-white/10 px-4 py-10 md:px-6" aria-labelledby="lokalni-sluzby">
-        <h2 id="lokalni-sluzby" className="text-2xl font-bold">Služby</h2>
-        <div className="mt-6 border-b border-white/10">
-          {services.map((service) => (
-            <article key={service.id} className="grid gap-3 border-t border-white/10 py-5 sm:grid-cols-[1fr_auto] sm:gap-8">
-              <div>
-                <h3 className="text-lg font-semibold">{service.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/60">{service.description}</p>
-                <p className="mt-2 text-xs text-white/50">{service.category}</p>
-              </div>
-              <p className="font-semibold text-primary sm:text-right">{getDisplayPrice(service, cityConfig.priceCoefficient)}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <h2 className="mt-10 text-2xl font-bold">Ceny</h2>
+      <div className="mt-4">
+        <Table
+          caption={`Ceny služeb v lokalitě ${city}`}
+          columns={['Služba', 'Práce', 'Dojezd']}
+          rows={services.map((service) => [
+            <span key="t">
+              {service.title}
+              <span className="mt-1 block text-xs font-normal text-white/50">{service.description}</span>
+            </span>,
+            formatPriceSpec(service.price),
+            getTravelCell(service, cityConfig),
+          ])}
+        />
+      </div>
+      <p className="mt-4 text-sm leading-6 text-white/60">
+        Hardware, například jednotky Mesh Wi-Fi, v cenách není a účtuje se zvlášť.
+        {!onRequest && cityConfig.priceCoefficient > 1 && ' Příplatek za dojezd vychází ze vzdálenosti lokality.'}
+        {' '}Další služby jsou v <Link href="/it-servis" className="text-primary hover:underline">IT servisu a správě IT</Link>.
+      </p>
 
-      <section className="mx-auto max-w-4xl border-t border-white/10 px-4 py-10 md:px-6">
-        <h2 className="text-2xl font-bold">Potřebujete něco jiného?</h2>
-        <p className="mt-3 max-w-xl text-white/60">Napište mi, co potřebujete vyřešit a kde.</p>
-        <Link href="/kontakt" className="mt-4 inline-block text-primary hover:underline">Kontakt</Link>
-      </section>
     </div>
   );
 }

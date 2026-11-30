@@ -1,83 +1,36 @@
 /**
- * Ručně editovatelná konfigurace měst a obcí
- * Zde můžeš upravovat jednotlivá města: jejich cenu, dostupné služby, koeficienty atd.
- * Akékoliv město zde definované bude mít vlastní stránku na /it-servis/[slug]
+ * Ručně editovatelná konfigurace lokalit pro IT servis.
+ * Každá lokalita má vlastní stránku /it-servis/[slug].
+ *
+ * priceCoefficient – úprava ceny práce podle vzdálenosti (1 = bez úpravy).
+ * availability – 'regular' běžně obsluhovaná lokalita, 'on-request' pouze po předchozí domluvě
+ *                (dojezd se domlouvá předem, koeficient se nepoužívá).
  */
 
 export type CityConfigEntry = {
   name: string;
   slug: string;
   priceCoefficient: number;
+  availability: 'regular' | 'on-request';
   allowedServices: string[];
 };
 
+const LOCAL_SERVICES = ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'];
+
 export const MANUAL_CITIES_CONFIG: CityConfigEntry[] = [
   // Lokální zóna
-  {
-    name: 'Nechanice',
-    slug: 'nechanice',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Tůně',
-    slug: 'tune',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Sobětuš',
-    slug: 'sobetus',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Suchá',
-    slug: 'sucha',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Mokrovousy',
-    slug: 'mokrovousy',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Třesovice',
-    slug: 'tresovice',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Střezetice',
-    slug: 'strezetice',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Komárov',
-    slug: 'komarov',
-    priceCoefficient: 1.0,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
+  { name: 'Nechanice', slug: 'nechanice', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Tůně', slug: 'tune', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Sobětuš', slug: 'sobetus', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Suchá', slug: 'sucha', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Mokrovousy', slug: 'mokrovousy', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Třesovice', slug: 'tresovice', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Střezetice', slug: 'strezetice', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Komárov', slug: 'komarov', priceCoefficient: 1.0, availability: 'regular', allowedServices: LOCAL_SERVICES },
   // Širší region
-  {
-    name: 'Hradec Králové',
-    slug: 'hradec-kralove',
-    priceCoefficient: 1.2,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Nový Bydžov',
-    slug: 'novy-bydzov',
-    priceCoefficient: 1.15,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
-  {
-    name: 'Hořice',
-    slug: 'horice',
-    priceCoefficient: 1.1,
-    allowedServices: ['mesh_wifi', 'tiskarny_tv', 'it_konzultace'],
-  },
+  { name: 'Hradec Králové', slug: 'hradec-kralove', priceCoefficient: 1.2, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Nový Bydžov', slug: 'novy-bydzov', priceCoefficient: 1.15, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  { name: 'Hořice', slug: 'horice', priceCoefficient: 1.1, availability: 'regular', allowedServices: LOCAL_SERVICES },
+  // Pouze po předchozí domluvě
+  { name: 'Pardubice', slug: 'pardubice', priceCoefficient: 1.0, availability: 'on-request', allowedServices: LOCAL_SERVICES },
 ];

@@ -1,16 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Blog',
-  description: 'Články Petra Vurma o webovém vývoji, programování a technologiích.',
-  alternates: { canonical: '/blog' },
-  openGraph: {
-    title: 'Blog – Petr Vurm',
-    description: 'Články Petra Vurma o webovém vývoji, programování a technologiích.',
-    url: '/blog',
-    type: 'website',
-  },
-};
+  description: 'Články Petra Vurma o programování, webovém vývoji, IT a technologiích.',
+  path: '/blog',
+});
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return children;

@@ -1,10 +1,19 @@
 ---
 title: "Twitch Game: Red Light, Green Light"
-description: "Twitch chatbot pro jednoduchou hru Red Light, Green Light přímo v chatu"
-previewImage: "/images/projekty/twitch-chatbot-red-light-green-light.png"
-created: "10. února 2025"
+description: "Twitch chatbot pro jednoduchou hru Red Light, Green Light přímo v chatu."
+category: open-source
+state: completed
 status: "Dokončeno"
+order: 10
+previewImage: "/images/projekty/twitch-chatbot-red-light-green-light.png"
+technologies:
+  - Node.js
+  - JavaScript
+  - Twitch API
+created: "10. února 2025"
 licence: "Apache License 2.0"
+role: "Autor"
+authorship: author
 ---
 
 Chatbot umožňuje divákům streamu hrát Red Light, Green Light přímo přes Twitch chat.
@@ -21,10 +30,6 @@ Chatbot umožňuje divákům streamu hrát Red Light, Green Light přímo přes 
 `!start` – spustí hru
 
 `!end` – ukončí hru
-
-## Technologie
-
-Node.js, JavaScript a Twitch API.
 
 ## Odkazy
 

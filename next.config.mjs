@@ -3,7 +3,6 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
-      { source: '/cenik', destination: '/kontakt', permanent: true },
       { source: '/jak-pracuji', destination: '/kontakt', permanent: true },
       { source: '/kalkulacka/web', destination: '/kontakt', permanent: true },
       {

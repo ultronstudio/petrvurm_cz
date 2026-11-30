@@ -1,28 +1,7 @@
-import { promises as fs } from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
 import type { MetadataRoute } from 'next';
 import { getPublishedBlogPosts } from '@/lib/blog';
+import { getProjects } from '@/lib/projects';
 import { getAllCities, SITE_URL, STATIC_ROUTES } from '@/site.config';
-
-async function getIndexableProjectSlugs(): Promise<string[]> {
-  try {
-    const directory = path.join(process.cwd(), 'projekty');
-    const files = await fs.readdir(directory);
-    const slugs: string[] = [];
-
-    for (const file of files.filter((item) => item.endsWith('.md'))) {
-      const source = await fs.readFile(path.join(directory, file), 'utf8');
-      const { data } = matter(source);
-      if (data.index === false) continue;
-      slugs.push(file.replace(/\.md$/, ''));
-    }
-
-    return slugs;
-  } catch {
-    return [];
-  }
-}
 
 function getSitemapMeta(route: string): Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'> {
   if (route === '/') return { changeFrequency: 'weekly', priority: 1 };
@@ -30,14 +9,16 @@ function getSitemapMeta(route: string): Pick<MetadataRoute.Sitemap[number], 'cha
   if (route.startsWith('/projekty/')) return { changeFrequency: 'monthly', priority: 0.8 };
   if (route === '/blog') return { changeFrequency: 'weekly', priority: 0.9 };
   if (route.startsWith('/blog/')) return { changeFrequency: 'monthly', priority: 0.8 };
-  if (route === '/vyuka' || route === '/kontakt' || route === '/o-mne') return { changeFrequency: 'monthly', priority: 0.8 };
+  if (['/programovani', '/it-servis', '/kyberbezpecnost', '/vyuka', '/cenik', '/kontakt'].includes(route)) return { changeFrequency: 'monthly', priority: 0.8 };
+  if (route === '/o-mne') return { changeFrequency: 'monthly', priority: 0.7 };
+  if (route === '/osobni') return { changeFrequency: 'monthly', priority: 0.5 };
   if (route === '/gdpr' || route === '/obchodni-podminky') return { changeFrequency: 'yearly', priority: 0.3 };
   if (route.startsWith('/it-servis/')) return { changeFrequency: 'monthly', priority: 0.5 };
   return { changeFrequency: 'monthly', priority: 0.7 };
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projectSlugs = await getIndexableProjectSlugs();
+export default function sitemap(): MetadataRoute.Sitemap {
+  const projectSlugs = getProjects().filter((project) => project.index).map((project) => project.slug);
   const blogPosts = getPublishedBlogPosts().filter((post) => post.index);
   const routes = [
     ...STATIC_ROUTES,

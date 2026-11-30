@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </details>
             )}
         <header className="w-full">
-          <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">{post.title}</h1>
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{post.title}</h1>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
             <Link href="/o-mne" rel="author" className="text-sm font-medium text-white/85 hover:text-primary">
               Petr Vurm
@@ -184,7 +184,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <Link href={'/blog?tema=' + encodeURIComponent(topicToSlug(topic))} className="hover:text-primary">
                     {topic}
                   </Link>
-                  {index < post.topics.length - 1 ? ' · ' : ''}
+                  {index < post.topics.length - 1 ? ', ' : ''}
                 </span>
               ))}
             </p>

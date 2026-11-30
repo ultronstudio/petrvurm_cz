@@ -1,19 +1,24 @@
 ---
 title: "Ivan"
-description: "Nástroj pro přípravu zasedacího pořádku celostátní matematické soutěže"
-previewImage: "/images/projekty/sspt-ivan.jpg"
-created: "1. září 2023"
+description: "Nástroj pro přípravu zasedacího pořádku celostátní matematické soutěže."
+category: school
+state: completed
 status: "Dokončeno"
-licence: "Všechna práva vyhrazena"
+order: 20
+previewImage: "/images/projekty/sspt-ivan.jpg"
+technologies:
+  - C#
+  - .NET
+  - MariaDB
+website: "https://www.hradebni.cz/"
+created: "1. září 2023"
+role: "Člen týmu"
+authorship: contributor
 ---
 
 Ivan vznikl v roce 2023 v rámci školního studentského programátorského týmu na SPŠ, SOŠ a SOU Hradec Králové.
 
 Program sloužil k přípravě zasedacího pořádku celostátní matematické soutěže. Měl organizátorům ušetřit část ruční práce při rozesazování účastníků.
-
-## Technologie
-
-C#, .NET a MariaDB.
 
 ## Autoři
 
@@ -21,7 +26,3 @@ C#, .NET a MariaDB.
 - Radek Kalous
 - Jan Píša
 - Petr Šalda
-
-## Odkazy
-
-- [SPŠ, SOŠ a SOU Hradec Králové](https://www.hradebni.cz/)

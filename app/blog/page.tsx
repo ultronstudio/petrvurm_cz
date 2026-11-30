@@ -74,7 +74,7 @@ export default async function BlogPage({ searchParams }: { searchParams: BlogSea
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogJsonLd) }} />
       <div className="container mx-auto max-w-6xl px-4 md:px-6">
         <header className="max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Blog</h1>
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Blog</h1>
           <p className="mt-4 leading-7 text-white/70">Články o webovém vývoji, programování a technologiích.</p>
         </header>
 
@@ -119,19 +119,21 @@ export default async function BlogPage({ searchParams }: { searchParams: BlogSea
                   </Link>
                 )}
                 <div className={post.image ? 'mt-5' : ''}>
-                  <div className="flex flex-wrap items-center gap-x-2 text-sm text-white/50">
-                    <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
-                    {post.topics.length > 0 && <span aria-hidden="true">·</span>}
-                    {post.topics.map((topic, topicIndex) => (
-                      <span key={topic}>
-                        <Link href={`/blog?tema=${encodeURIComponent(topicToSlug(topic))}`} className="text-white/60 hover:text-primary">{topic}</Link>
-                        {topicIndex < post.topics.length - 1 && <span className="ml-2" aria-hidden="true">·</span>}
-                      </span>
-                    ))}
-                  </div>
-                  <h2 className="mt-3 text-xl font-bold">
+                  <h2 className="text-xl font-bold">
                     <Link href={`/blog/${post.slug}`} className="hover:text-primary">{post.title}</Link>
                   </h2>
+                  <p className="mt-1 text-sm text-white/50"><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></p>
+                  {post.topics.length > 0 && (
+                    <p className="text-sm text-white/50">
+                      Témata:{' '}
+                      {post.topics.map((topic, topicIndex) => (
+                        <span key={topic}>
+                          <Link href={`/blog?tema=${encodeURIComponent(topicToSlug(topic))}`} className="text-white/60 hover:text-primary">{topic}</Link>
+                          {topicIndex < post.topics.length - 1 && ', '}
+                        </span>
+                      ))}
+                    </p>
+                  )}
                   <p className="mt-2 text-sm leading-6 text-white/60">{post.excerpt}</p>
                   <Link href={`/blog/${post.slug}`} className="mt-3 inline-block text-sm text-primary hover:underline">Přečíst článek</Link>
                 </div>

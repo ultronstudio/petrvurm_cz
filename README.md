@@ -1,6 +1,8 @@
 # petrvurm.cz
 
-Osobní a profesní web Petra Vurma zaměřený na firemní weby, webové aplikace, zakázkový software a související vývojové služby.
+Osobní a profesní web Petra Vurma: programátora, poskytovatele IT služeb a lektora. Obsahuje nabídku služeb (programování, IT servis a správa IT, kybernetická bezpečnost, výuka, přednášky a workshopy), ceník, portfolio projektů, blog a osobní tvorbu.
+
+Pravidla pro obsah, design a architekturu jsou v [AGENTS.md](AGENTS.md).
 
 ## Technologie
 
@@ -9,8 +11,7 @@ Osobní a profesní web Petra Vurma zaměřený na firemní weby, webové aplika
 - TypeScript
 - Tailwind CSS
 - Radix UI
-- Framer Motion pouze tam, kde má animace skutečný přínos
-- Markdown pro obsah detailů projektů
+- Markdown pro obsah projektů (`projekty/`)
 - Markdown pro blogové články
 
 ## Lokální spuštění
@@ -29,9 +30,7 @@ Vývojový server běží standardně na `http://localhost:3000`.
 
 Viz `.env.example`.
 
-- `MAPY_API_KEY` – serverový klíč pro Mapy.cz API. Nikdy nesmí být commitnutý do repozitáře.
 - `NEXT_PUBLIC_SITE_URL` – veřejná URL webu, v produkci `https://petrvurm.cz`.
-- `MAPY_REFERER` – volitelný referer/origin pro Mapy.cz klíč omezený na konkrétní doménu.
 
 Lokální hodnoty patří do `.env.local` nebo jiného ignorovaného env souboru.
 
@@ -40,7 +39,18 @@ Lokální hodnoty patří do `.env.local` nebo jiného ignorovaného env souboru
 ```bash
 npm run lint
 npm run typecheck
+npm test
 npm run build
+```
+
+`npm test` spouští regresní testy (`tests/`): ceny, lokality, výuka, loader projektů, merch a obsahová pravidla (zakázané fráze a designové vzory). Živá kontrola obchodu s merchem: `MERCH_LIVE=1 npm test`.
+
+Po sestavení a spuštění webu (`npm run start`, port 8001) lze ověřit:
+
+```bash
+npm run check:site     # sitemap, canonical, JSON-LD, interní odkazy, obrázky, přesměrování, přístupnost
+npm run check:layout   # horizontální přetékání, klávesnice a mobilní menu (vyžaduje Playwright)
+npm run seo:check      # canonical URL ze sitemap
 ```
 
 Produkční spuštění sestavené aplikace:
@@ -57,13 +67,19 @@ Citlivé hodnoty se spravují ve Vercel Environment Variables, nikoli v GitHub r
 
 ## Struktura
 
-- `app/` – routy, metadata a serverové/API handlery
-- `components/` – sdílené UI komponenty
-- `lib/` – konfigurace služeb, cen a lokalit
-- `projekty/` – Markdown obsah případových ukázek
+- `app/` – routy, metadata a serverové handlery
+- `components/` – sdílené komponenty (`Ui/` jsou tabulka a JSON-LD)
+- `lib/` – jednotné zdroje dat: `identity.ts` (identita, kontakty), `navigation.ts` (navigace, služby), `pricing.ts`, `services.ts`, `cities-config.ts`, `teaching.ts` (ceny, služby, lokality, výuka), `projects.ts` (loader projektů), `merch.ts`, `seo.ts` (metadata a JSON-LD)
+- `projekty/` – Markdown projektů s validovaným frontmatterem; `published: false` = nepublikovaný koncept, `index: false` = bez indexace a mimo sitemap, `listed: false` = mimo výpisy
 - `blog/` – Markdown články; soubory začínající podtržítkem slouží jako šablony a nepublikují se
+- `docs/` – podklady, například návrhy právní revize
+- `tests/`, `scripts/` – regresní testy a kontroly webu
 - `public/` – statické obrázky a dokumenty
-- `site.config.ts` – sdílená konfigurace URL, rout a lokálních služeb
+- `site.config.ts` – URL webu a pomocné funkce pro lokality
+
+## Přidání projektu
+
+Nový soubor `projekty/<slug>.md`. Povinné je `title`, `description` a `category` (`commercial`, `own`, `school`, `open-source`, `experimental`). Volitelně `state` (`ongoing`, `completed`, `discontinued`), `status` (textový popis), `role`, `authorship` (`author` nebo `contributor`), `technologies`, `website`, `previewImage`, `featured`, `order`. Neplatné hodnoty ukončí build s chybou. Uvádějte jen doložitelné údaje.
 
 ## Přidání článku na blog
 
@@ -103,7 +119,7 @@ Nadpisy druhé a třetí úrovně (`##` a `###`) v obsahu Markdownu automaticky 
 
 Pokud článek žádné takové nadpisy nemá, navigace se nevykreslí a článek je vycentrovaný na **60 %** dostupné šířky (20 / 60 / 20). Na mobilu zůstává obsah přes celou šířku s odsazením.
 
-Sdílecí dialog používá značkové SVG ikony z Font Awesome Free 6.7.2 (CC BY 4.0, © Fonticons, Inc.; https://fontawesome.com/license/free), zbytek rozhraní používá ikony Lucide. Žádná emoji.
+Sdílecí dialog v blogu používá značkové SVG ikony z Font Awesome Free 6.7.2 (CC BY 4.0, © Fonticons, Inc.; https://fontawesome.com/license/free), zbytek rozhraní používá ikony Lucide. Žádná emoji.
 
 ## Bezpečnost
 

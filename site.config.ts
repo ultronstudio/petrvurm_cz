@@ -4,17 +4,7 @@ import { getCityConfig, getAllCities, type CityConfig } from './lib/cities';
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://petrvurm.cz';
 
-export const STATIC_ROUTES = [
-  '/',
-  '/o-mne',
-  '/vyuka',
-  '/kontakt',
-  '/projekty',
-  '/blog',
-  '/it-servis',
-  '/gdpr',
-  '/obchodni-podminky',
-] as const;
+export { STATIC_ROUTES } from './lib/navigation';
 
 export type { Service, CityConfig };
 export { getCityConfig, getAllCities };
