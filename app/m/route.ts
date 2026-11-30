@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
-
-const merchShopUrl = 'https://petrvurm.t-shock.eu/cs/';
+import { MERCH_SHOP_URL } from '@/lib/merch';
 
 export function GET() {
-  return NextResponse.redirect(merchShopUrl, 307);
+  return NextResponse.redirect(MERCH_SHOP_URL, 307);
 }
