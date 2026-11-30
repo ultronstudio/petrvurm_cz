@@ -1,6 +1,17 @@
 // Kontrola běžícího webu: node scripts/check-site.mjs [http://localhost:8001]
 // Ověřuje sitemap, canonical, strukturovaná data, interní odkazy, obrázky, přesměrování a základní přístupnost.
-const base = new URL(process.argv[2] ?? process.env.SEO_BASE_URL ?? 'http://localhost:8001');
+const ALLOWED_HOSTS = [/^localhost$/, /^127\.0\.0\.1$/, /^petrvurm\.cz$/, /^www\.petrvurm\.cz$/, /\.vercel\.app$/];
+
+/** Kontrola se spouští jen proti místnímu serveru, produkci nebo preview na Vercelu. */
+function parseBase(value) {
+  const url = new URL(value);
+  if (!['http:', 'https:'].includes(url.protocol) || !ALLOWED_HOSTS.some((pattern) => pattern.test(url.hostname))) {
+    throw new Error(`Nepovolená adresa ${url.origin}. Povoleno: localhost, petrvurm.cz a *.vercel.app.`);
+  }
+  return url;
+}
+
+const base = parseBase(process.argv[2] ?? process.env.SEO_BASE_URL ?? 'http://localhost:8001');
 const errors = [];
 const fail = (message) => errors.push(message);
 
@@ -93,7 +104,8 @@ for (const [target, from] of linkTargets) {
 }
 
 for (const [src, from] of imageTargets) {
-  const url = src.startsWith('http') ? src : new URL(src, base).href;
+  const url = new URL(src, base);
+  if (url.origin !== base.origin) continue; // externí obrázky se nestahují
   const response = await fetch(url, { headers: { 'user-agent': 'petrvurm.cz site check' } });
   if (!response.ok) fail(`${from}: obrázek ${src} vrací ${response.status}`);
 }
