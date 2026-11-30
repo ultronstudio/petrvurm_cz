@@ -1,19 +1,24 @@
 ---
 title: "HopHub"
-description: "Rozšíření pro internetový prohlížeč upravující vzhled GitHubu"
-previewImage: "/images/projekty/hophub.png"
-created: "31. července 2024"
+description: "Rozšíření pro internetový prohlížeč upravující vzhled GitHubu."
+category: experimental
+state: completed
 status: "Dokončeno"
+order: 30
+previewImage: "/images/projekty/hophub.png"
+technologies:
+  - JavaScript
+  - Sass
+  - API pro rozšíření prohlížečů
+created: "31. července 2024"
 licence: "Apache License 2.0"
+role: "Autor"
+authorship: author
 ---
 
 HopHub je experimentální rozšíření prohlížeče, které mění vzhled GitHubu pomocí JavaScriptu a vlastních stylů.
 
 Stejnou základní verzi jsem připravil pro Firefox, Microsoft Edge a Chrome. Projekt mi sloužil hlavně k vyzkoušení práce s browser extensions a úpravou existující stránky přímo v prohlížeči.
-
-## Technologie
-
-JavaScript, Sass a API pro rozšíření prohlížečů.
 
 ## Odkazy
 

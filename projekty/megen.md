@@ -1,10 +1,15 @@
 ---
 title: "MeGen"
-description: "Webová aplikace pro generování memů pomocí AI"
+description: "Webová aplikace pro generování memů pomocí AI."
+category: experimental
+state: completed
+status: "Dokončeno"
+order: 31
 previewImage: "/images/projekty/megen.jpg"
 created: "12. března 2025"
-status: "Dokončeno"
 licence: "Všechna práva vyhrazena"
+role: "Autor"
+authorship: author
 ---
 
 MeGen je webová aplikace pro generování memů z textu a obrázků pomocí generativního modelu.

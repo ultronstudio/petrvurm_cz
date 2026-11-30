@@ -1,16 +1,21 @@
 ---
 title: "Petr Vurm"
-description: "Osobní profesní web a portfolio"
-previewImage: "/images/projekty/petrvurm.jpg"
-created: "31. července 2024"
+description: "Osobní a profesní web."
+category: own
+state: ongoing
 status: "Aktivní"
-licence: "Neznámá"
 index: false
+listed: false
+previewImage: "/images/projekty/petrvurm.jpg"
+technologies:
+  - Next.js
+  - React
+  - TypeScript
+  - Tailwind CSS
+website: "https://petrvurm.cz"
+created: "31. července 2024"
+role: "Autor"
+authorship: author
 ---
 
-Mé profesní webové portfolio, na kterém se právě nacházíte.
-
-## Odkazy
-
-- [petrvurm.cz](https://petrvurm.cz "Navštívit portfolio")
-- [LinkedIn](https://cz.linkedin.com/in/petrvurm "Odkaz na LinkedIn")
+Web petrvurm.cz, na kterém se právě nacházíte. Zdrojový kód je v repozitáři [ultronstudio/petrvurm_cz](https://github.com/ultronstudio/petrvurm_cz).
