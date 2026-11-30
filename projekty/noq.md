@@ -8,6 +8,4 @@ role: "Autor"
 authorship: author
 ---
 
-NoQ je informační systém pro správu virtuálních front. Vznikl jako maturitní projekt.
-
-Podrobnosti zatím nezveřejňuji.
+NoQ je informační systém pro správu virtuálních front a moje maturitní práce. Podrobnosti zatím nezveřejňuji.

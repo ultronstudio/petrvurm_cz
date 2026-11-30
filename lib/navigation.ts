@@ -8,22 +8,22 @@ export const SERVICE_PAGES = [
   {
     name: 'Programování',
     href: '/programovani',
-    summary: 'Webové stránky a aplikace, e-shopy, API integrace, údržba a revize existujícího kódu.',
+    summary: 'Weby a aplikace, e-shopy, propojení systémů přes API, opravy a revize existujícího kódu.',
   },
   {
     name: 'IT servis a správa IT',
     href: '/it-servis',
-    summary: 'Počítače, domácí a menší firemní sítě, Linux servery, domény a zálohování.',
+    summary: 'Počítače, domácí i firemní sítě, Linux servery, domény a zálohování.',
   },
   {
     name: 'Kybernetická bezpečnost',
     href: '/kyberbezpecnost',
-    summary: 'Kontrola zabezpečení aplikací a kódu, základní zabezpečení serverů a počítačů, prevence podvodů.',
+    summary: 'Kontrola zabezpečení aplikací a kódu, zabezpečení serverů a počítačů, ochrana před podvody.',
   },
   {
     name: 'Výuka, přednášky a workshopy',
     href: '/vyuka',
-    summary: 'Individuální výuka, mentoring, přednášky a workshopy pro školy, knihovny, firmy a veřejnost.',
+    summary: 'Doučování, mentoring, přednášky a workshopy pro školy, knihovny, firmy i veřejnost.',
   },
 ] as const;
 

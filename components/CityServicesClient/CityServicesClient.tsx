@@ -82,9 +82,8 @@ export default function CityServicesClient({ city, services, cityConfig }: CityS
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">IT servis – {city}</h1>
       <p className="mt-4 leading-7 text-white/70">
         {onRequest
-          ? `V lokalitě ${city} provádím servis pouze po předchozí domluvě. Dojezd a jeho cenu domluvíme předem.`
-          : `V lokalitě ${city} pomáhám s domácí sítí, připojením zařízení a běžným nastavením techniky. Termín domluvíme předem.`}{' '}
-        Vzdálená pomoc je možná bez ohledu na lokalitu, pokud to povaha problému umožňuje.
+          ? `Do lokality ${city} jezdím jen po předchozí domluvě, dojezd a jeho cenu domluvíme předem.`
+          : `V lokalitě ${city} vám pomohu s domácí sítí, připojením zařízení a běžným nastavením techniky. Termín domluvíme předem.`}
       </p>
 
       <h2 className="mt-10 text-2xl font-bold">Ceny</h2>
@@ -103,9 +102,9 @@ export default function CityServicesClient({ city, services, cityConfig }: CityS
         />
       </div>
       <p className="mt-4 text-sm leading-6 text-white/60">
-        Hardware, například jednotky Mesh Wi-Fi, se účtuje zvlášť a není součástí uvedených cen.
+        Hardware, například jednotky Mesh Wi-Fi, v cenách není a účtuje se zvlášť.
         {!onRequest && cityConfig.priceCoefficient > 1 && ' Příplatek za dojezd vychází ze vzdálenosti lokality.'}
-        {' '}Další služby jsou na stránce <Link href="/it-servis" className="text-primary hover:underline">IT servis a správa IT</Link>.
+        {' '}Další služby jsou v <Link href="/it-servis" className="text-primary hover:underline">IT servisu a správě IT</Link>.
       </p>
 
     </div>

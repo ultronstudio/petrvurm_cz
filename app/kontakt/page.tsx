@@ -22,7 +22,7 @@ export default function Kontakt() {
       <JsonLd data={jsonLd} />
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Kontakt</h1>
       <p className="mt-4 leading-7 text-white/70">
-        Pro první kontakt je nejvhodnější e-mail. Telefon je vhodný pro krátkou domluvu nebo navazující hovor.
+        Nejlépe mi napište e-mail. Telefon se hodí na krátkou domluvu nebo když už spolu o něčem jednáme.
       </p>
 
       <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-y border-white/10 py-5">
@@ -34,7 +34,7 @@ export default function Kontakt() {
 
       <section className="mt-10" aria-labelledby="typy-pozadavku">
         <h2 id="typy-pozadavku" className="text-2xl font-bold">Co do e-mailu napsat</h2>
-        <p className="mt-3 leading-7 text-white/70">Odkaz u názvu oblasti otevře e-mail s předvyplněným předmětem.</p>
+        <p className="mt-3 leading-7 text-white/70">Název oblasti je odkaz, který otevře e-mail s předvyplněným předmětem.</p>
         <div className="mt-4">
           <Table
             caption="Typy požadavků a doporučené údaje"

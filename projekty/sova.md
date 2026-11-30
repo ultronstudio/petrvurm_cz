@@ -1,5 +1,5 @@
 ---
-title: "Sova"
+title: "SOVA"
 description: "Experimentální projekt využívající strojové učení."
 category: experimental
 index: false
@@ -8,6 +8,4 @@ role: "Autor"
 authorship: author
 ---
 
-Sova je experimentální projekt využívající strojové učení.
-
-Podrobnosti zatím nezveřejňuji.
+SOVA je experimentální projekt se strojovým učením. Podrobnosti zatím nezveřejňuji.

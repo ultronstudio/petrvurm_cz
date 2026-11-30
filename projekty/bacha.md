@@ -11,6 +11,6 @@ role: "Autor"
 authorship: author
 ---
 
-Bacha! je mobilní aplikace zaměřená na detekci internetových podvodů. Aplikace je v testování.
+Bacha! je mobilní aplikace, která má pomáhat odhalovat internetové podvody. Právě ji testuji.
 
 Funkce, způsob distribuce ani termín vydání zatím nezveřejňuji.

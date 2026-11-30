@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href="/" className="text-lg font-bold text-primary" aria-label="Petr Vurm – úvod">{IDENTITY.name}</Link>
-            <p className="mt-2 text-white/60">{IDENTITY.jobTitle}, {IDENTITY.location}.</p>
+            <p className="mt-2 text-white/60">{IDENTITY.jobTitle} z Nechanic u Hradce Králové.</p>
           </div>
           <nav aria-label="Služby v patičce">
             <h2 className="font-semibold text-white">Služby</h2>

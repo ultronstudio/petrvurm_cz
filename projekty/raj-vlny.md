@@ -15,8 +15,8 @@ role: "Údržba a vývoj"
 authorship: contributor
 ---
 
-Ráj vlny je e-shop s přízí, který běží na vlastní aplikaci v PHP. Převzal jsem jeho údržbu a pracuji na úpravách stávající aplikace.
+Ráj vlny je e-shop s přízí, který běží na vlastní aplikaci v PHP. Převzal jsem jeho údržbu a upravuji stávající aplikaci.
 
 ## Platební brána
 
-Do stávajícího objednávkového procesu jsem zapojil platební bránu Comgate. Zákazník může z potvrzovacího e-mailu přejít na stav své platby.
+Do stávajícího objednávkového procesu jsem napojil platební bránu Comgate. Zákazník se z potvrzovacího e-mailu dostane na stav své platby.

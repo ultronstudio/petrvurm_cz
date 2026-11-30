@@ -42,12 +42,12 @@ export function mailto(subject?: string): string {
 
 /** Typy poptávek na stránce Kontakt. Předmět e-mailu se skládá z názvu. */
 export const REQUEST_TYPES = [
-  { name: 'Programování', hint: 'popis aplikace nebo úpravy, odkaz na existující web či repozitář, termín' },
-  { name: 'IT servis', hint: 'o jaké zařízení jde, co se děje, kde se nachází' },
-  { name: 'Správa IT', hint: 'počet počítačů a serverů, používané služby, současný stav' },
-  { name: 'Kybernetická bezpečnost', hint: 'co se má zkontrolovat, kdo je vlastníkem systému, požadovaný rozsah' },
+  { name: 'Programování', hint: 'co má aplikace nebo úprava dělat, odkaz na stávající web či repozitář, termín' },
+  { name: 'IT servis', hint: 'o jaké zařízení jde, co se s ním děje a kde se nachází' },
+  { name: 'Správa IT', hint: 'kolik máte počítačů a serverů, jaké služby používáte a v jakém je to stavu' },
+  { name: 'Kybernetická bezpečnost', hint: 'co se má zkontrolovat, komu systém patří a jaký rozsah požadujete' },
   { name: 'Výuka', hint: 'téma, úroveň, počet lekcí, online nebo osobně' },
   { name: 'Přednášky a workshopy', hint: 'téma, cílová skupina, počet účastníků, termín a místo' },
-  { name: 'B2B spolupráce', hint: 'rozsah práce, technologie, způsob spolupráce' },
-  { name: 'Ostatní dotazy', hint: 'cokoli, co nespadá do předchozích oblastí' },
+  { name: 'B2B spolupráce', hint: 'rozsah práce, technologie a představa o spolupráci' },
+  { name: 'Ostatní dotazy', hint: 'cokoli, co se nevešlo do předchozích oblastí' },
 ] as const;

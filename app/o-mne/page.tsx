@@ -25,10 +25,10 @@ export default function OMne() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">O mně</h1>
           <p className="mt-4 leading-7 text-white/75">
-            Jmenuji se Petr Vurm. Programování se věnuji od roku {IDENTITY.programmingSince}. Začínal jsem v kroužku tvorby webových stránek a pokračoval vlastními projekty. Od HTML a CSS jsem se postupně dostal k JavaScriptu, backendu, databázím a vývoji celých aplikací.
+            Jmenuji se Petr Vurm. K programování mě v roce {IDENTITY.programmingSince} přivedl kroužek tvorby webových stránek. Pak přišly vlastní projekty a z HTML a CSS jsem se postupně dostal k JavaScriptu, serverové části aplikací, databázím a celým aplikacím.
           </p>
           <p className="mt-4 leading-7 text-white/75">
-            Od roku {IDENTITY.businessSince} podnikám. Vyvíjím a udržuji software, spravuji počítače, sítě a servery, učím programování a zabývám se bezpečností IT. Nabídku najdete v sekci <Link href="/#sluzby" className="text-primary hover:underline">Služby</Link>.
+            Od roku {IDENTITY.businessSince} podnikám a programování je moje práce. Vedle něj spravuji počítače, sítě a servery, učím a zabývám se bezpečností. Co přesně nabízím, je popsáno ve <Link href="/#sluzby" className="text-primary hover:underline">službách</Link>.
           </p>
         </div>
         <Image
@@ -49,7 +49,7 @@ export default function OMne() {
           <li><strong className="text-white">SPŠ, SOŠ a SOU Hradec Králové</strong>, 2021–2026, Informační technologie</li>
         </ul>
         <p className="mt-4 leading-7 text-white/75">
-          Na hradecké škole jsem vedl studentský programátorský tým. Jedním z jeho projektů byl program <Link href="/projekty/sspt-ivan" className="text-primary hover:underline">Ivan</Link>, ve kterém jsem pracoval společně s dalšími studenty. Maturitním projektem je <Link href="/projekty/noq" className="text-primary hover:underline">NoQ</Link>.
+          V Hradci Králové jsem vedl studentský programátorský tým. Společně jsme dělali například program <Link href="/projekty/sspt-ivan" className="text-primary hover:underline">Ivan</Link>. Moje maturitní práce se jmenuje <Link href="/projekty/noq" className="text-primary hover:underline">NoQ</Link>.
         </p>
       </section>
 
@@ -62,10 +62,10 @@ export default function OMne() {
         </ul>
       </section>
 
-      <section className="mt-10" aria-labelledby="prace">
-        <h2 id="prace" className="text-2xl font-bold">Práce a vlastní tvorba</h2>
-        <p className="mt-4 leading-7 text-white/75">
-          Zakázky a údržbu existujících aplikací popisuji v <Link href="/projekty" className="text-primary hover:underline">projektech</Link>. Mimo zakázky pracuji na vlastních aplikacích, hrách a experimentech, o kterých píšu také na <Link href="/blog" className="text-primary hover:underline">blogu</Link>. Hry, knihy a další osobní tvorba jsou na stránce <Link href="/osobni" className="text-primary hover:underline">Osobní</Link>.
+      <section className="mt-10" aria-labelledby="mimo-praci">
+        <h2 id="mimo-praci" className="text-2xl font-bold">Mimo zakázky</h2>
+        <p className="mt-3 leading-7 text-white/75">
+          Vedle práce vyvíjím vlastní aplikace, hry a experimenty. Najdete je mezi <Link href="/projekty" className="text-primary hover:underline">projekty</Link> a na stránce <Link href="/osobni" className="text-primary hover:underline">Osobní</Link>, o některých píšu i na <Link href="/blog" className="text-primary hover:underline">blogu</Link>.
         </p>
       </section>
     </div>

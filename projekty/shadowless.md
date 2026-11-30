@@ -1,14 +1,18 @@
 ---
 title: "Shadowless"
-description: "Herní projekt."
+description: "Psychologický horor z pohledu první osoby v Unreal Engine 5."
 category: own
+state: ongoing
+status: "Ve vývoji"
 index: false
-website: "https://shadowless.petrvurm.cz/"
 order: 6
+technologies:
+  - Unreal Engine 5
+website: "https://shadowless.petrvurm.cz/"
 role: "Autor"
 authorship: author
 ---
 
-Shadowless je herní projekt.
+Shadowless je psychologický horor z pohledu první osoby, který vyvíjím v Unreal Engine 5.
 
-Podrobnosti zatím nezveřejňuji.
+Na webu hry najdete příběh, galerii a crowdfundingovou kampaň. Hru si můžete přidat na seznam přání na Steamu.

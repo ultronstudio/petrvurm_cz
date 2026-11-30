@@ -46,7 +46,7 @@ Pro veřejně prospěšné akce, knihovny a neziskové organizace je možná spo
 
 - [Úvod](${SITE_URL}/)
 - [O mně](${SITE_URL}/o-mne): studium, certifikáty, zkušenosti.
-- [Osobní](${SITE_URL}/osobni): hry, knihy, trička, historie tvorby.
+- [Osobní](${SITE_URL}/osobni): hry, merch, historie tvorby.
 - [Projekty](${SITE_URL}/projekty)
 - [Blog](${SITE_URL}/blog)
 - [Kontakt](${SITE_URL}/kontakt)

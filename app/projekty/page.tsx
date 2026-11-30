@@ -50,7 +50,7 @@ export default function Projekty() {
       <JsonLd data={jsonLd} />
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Projekty</h1>
       <p className="mt-4 max-w-2xl leading-7 text-white/70">
-        Zakázky, vlastní aplikace, školní projekty a experimenty. Projekty jsou rozdělené do záložek podle druhu a stavu.
+        Zakázky, vlastní aplikace, školní projekty i experimenty. V záložkách jsou roztříděné podle druhu a stavu.
       </p>
 
       <ProjectTabs

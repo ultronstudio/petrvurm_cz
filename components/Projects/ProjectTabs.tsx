@@ -41,7 +41,7 @@ export default function ProjectTabs({ groups }: { groups: TabGroup[] }) {
 
   return (
     <div className="mt-8">
-      <div role="tablist" aria-label="Kategorie projektů" className="flex overflow-x-auto border-b border-white/20">
+      <div role="tablist" aria-label="Kategorie projektů" className="flex flex-wrap border-b border-white/20">
         {groups.map((group, index) => {
           const selected = group.id === active;
           return (
@@ -56,7 +56,7 @@ export default function ProjectTabs({ groups }: { groups: TabGroup[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(group.id)}
               onKeyDown={(event) => onKeyDown(event, index)}
-              className={`-mb-px shrink-0 whitespace-nowrap rounded-t-md border px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+              className={`-mb-px whitespace-nowrap rounded-t-md border px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
                 selected ? "border-white/20 border-b-[#111113] bg-[#111113] text-primary" : "border-transparent text-white/70 hover:border-white/10 hover:text-white"
               }`}
             >
@@ -68,21 +68,20 @@ export default function ProjectTabs({ groups }: { groups: TabGroup[] }) {
 
       {groups.map((group) => (
         <section key={group.id} role="tabpanel" id={`panel-${group.id}`} aria-labelledby={`tab-${group.id}`} hidden={group.id !== active} className="pt-6">
-          <h2 className="text-2xl font-bold">{group.title}</h2>
-          <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+          <ul className="grid gap-5 sm:grid-cols-2">
             {group.projects.map((project) => (
-              <li key={project.slug} className="flex gap-4 py-5">
+              <li key={project.slug} className="flex flex-col overflow-hidden rounded-lg border border-white/10">
                 {project.previewImage && (
-                  <Link href={`/projekty/${project.slug}`} className="hidden shrink-0 sm:block" tabIndex={-1} aria-hidden="true">
-                    <Image src={project.previewImage} alt="" width={160} height={100} className="aspect-[8/5] w-40 rounded-md border border-white/10 object-cover" sizes="160px" />
+                  <Link href={`/projekty/${project.slug}`} tabIndex={-1} aria-hidden="true">
+                    <Image src={project.previewImage} alt="" width={640} height={400} className="aspect-[8/5] w-full border-b border-white/10 object-cover" sizes="(min-width: 640px) 50vw, 100vw" />
                   </Link>
                 )}
-                <div className="min-w-0">
-                  <h3 className="text-lg font-semibold">
+                <div className="flex flex-1 flex-col p-4">
+                  <h2 className="text-lg font-semibold">
                     <Link href={`/projekty/${project.slug}`} className="hover:text-primary">{project.title}</Link>
-                  </h3>
+                  </h2>
                   <p className="mt-1 leading-6 text-white/70">{project.description}</p>
-                  {project.status && <p className="mt-1 text-sm text-white/50">Stav: {project.status}</p>}
+                  {project.status && <p className="mt-2 text-sm text-white/50">Stav: {project.status}</p>}
                   {project.technologies.length > 0 && <p className="text-sm text-white/50">Technologie: {project.technologies.join(", ")}</p>}
                 </div>
               </li>

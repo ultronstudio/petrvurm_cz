@@ -64,11 +64,10 @@ export default function Home() {
       <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
         <div>
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{IDENTITY.name}</h1>
-          <p className="mt-3 text-lg text-white/90">Programátor a samostatný poskytovatel IT služeb z Nechanic u Hradce Králové.</p>
+          <p className="mt-3 text-lg text-white/90">Jsem programátor a poskytovatel IT služeb z Nechanic u Hradce Králové.</p>
           <p className="mt-4 leading-7 text-white/70">
-            Programování se věnuji od roku {IDENTITY.programmingSince}, od roku {IDENTITY.businessSince} podnikám. Vyvíjím software, udržuji existující aplikace, spravuji počítače, sítě a servery, učím programování a zabývám se bezpečností IT.
+            Programovat jsem začal v roce {IDENTITY.programmingSince}, od roku {IDENTITY.businessSince} podnikám. Píšu a opravuji software, spravuji počítače, sítě a servery, doučuji a věnuji se bezpečnosti IT. Kromě zakázek vyvíjím vlastní aplikace a hry.
           </p>
-          <p className="mt-3 leading-7 text-white/70">Kromě zakázek pracuji na vlastních aplikacích, hrách a dalších projektech.</p>
         </div>
         <Image
           src={IDENTITY.portrait}
@@ -119,7 +118,7 @@ export default function Home() {
       <section className="mt-12" aria-labelledby="kontakt-title">
         <h2 id="kontakt-title" className="text-2xl font-bold">Kontakt</h2>
         <p className="mt-4 leading-7 text-white/70">
-          Zakázky, spolupráce, výuka, přednášky a další dotazy: <a href={mailto()} className="text-primary hover:underline">{IDENTITY.email}</a>. Typy poptávek jsou na stránce <Link href="/kontakt" className="text-primary hover:underline">Kontakt</Link>.
+          Napište mi na <a href={mailto()} className="text-primary hover:underline">{IDENTITY.email}</a>. Na stránce <Link href="/kontakt" className="text-primary hover:underline">Kontakt</Link> najdete, co se hodí do zprávy napsat podle toho, o co jde.
         </p>
       </section>
     </div>

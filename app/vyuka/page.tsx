@@ -1,11 +1,11 @@
 import LearningCalculator from '@/components/LearningCalculator/LearningCalculator';
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
-import { GROUP_TOPICS, TEACHING_MAX_PRICE, TEACHING_MIN_PRICE, TEACHING_TOPICS } from '@/lib/teaching';
+import { GROUP_TOPICS, TEACHING_MIN_PRICE, TEACHING_TOPICS } from '@/lib/teaching';
 import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
-const description = `Individuální výuka programování od ${TEACHING_MIN_PRICE} Kč za 60 minut, mentoring, přednášky a workshopy pro školy, knihovny, firmy a veřejnost.`;
+const description = `Doučování programování od ${TEACHING_MIN_PRICE} Kč za 60 minut, mentoring, přednášky a workshopy pro školy, knihovny, firmy a veřejnost.`;
 
 export const metadata = pageMetadata({ title: 'Výuka, přednášky a workshopy', description, path: '/vyuka' });
 
@@ -64,13 +64,13 @@ export default function VyukaPage() {
       <JsonLd data={jsonLd} />
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Výuka, přednášky a workshopy</h1>
       <p className="mt-4 leading-7 text-white/70">
-        Učím programování jednotlivce, přednáším a vedu workshopy pro školy, knihovny, firmy a veřejnost.
+        Doučuji programování, přednáším a vedu workshopy pro školy, knihovny, firmy i veřejnost.
       </p>
 
       <section id="kalkulacka" aria-labelledby="individualni-vyuka" className="mt-10 scroll-mt-24">
         <h2 id="individualni-vyuka" className="text-2xl font-bold">Individuální výuka</h2>
         <p className="mt-3 leading-7 text-white/70">
-          Školní látka i vlastní projekt, online nebo osobně po domluvě. Lekce trvá 60 minut, cena podle tématu je {TEACHING_MIN_PRICE}–{TEACHING_MAX_PRICE} Kč.
+          Probereme školní látku nebo váš vlastní projekt, online nebo osobně po domluvě. Lekce trvá 60 minut, cena se řídí tématem.
         </p>
         <LearningCalculator />
       </section>
@@ -78,14 +78,14 @@ export default function VyukaPage() {
       <section id="mentoring" aria-labelledby="mentoring-title" className="mt-10 scroll-mt-24">
         <h2 id="mentoring-title" className="text-2xl font-bold">Mentoring</h2>
         <p className="mt-3 leading-7 text-white/70">
-          Konzultace vlastního projektu: společně projdeme zdrojový kód, najdeme chyby a navrhneme další postup. Cílem je, abyste problém pochopili, ne dostali hotové řešení. Objednává se v kalkulačce výše pod tématem Mentoring a debugging vlastního projektu.
+          Společně projdeme váš projekt: podíváme se na kód, najdeme chyby a navrhneme, jak dál. Nejde mi o to napsat hotové řešení, ale aby bylo jasné, proč problém vznikl. Mentoring objednáte v kalkulačce výše pod tématem Mentoring a debugging vlastního projektu.
         </p>
       </section>
 
       <section id="prednasky" aria-labelledby="prednasky-title" className="mt-10 scroll-mt-24">
         <h2 id="prednasky-title" className="text-2xl font-bold">Přednášky</h2>
         <p className="mt-3 leading-7 text-white/70">
-          Přednášky trvají přibližně 45–60 minut. Témata s označením široká veřejnost nevyžadují technické znalosti. Přednášky nejsou reklamou na mé produkty; vlastní aplikace mohu použít jen jako technickou ukázku.
+          Přednáška trvá přibližně 45–60 minut. Ty pro širokou veřejnost nevyžadují žádné technické znalosti. Nejde o reklamu na moje projekty, vlastní aplikace mohu nanejvýš použít jako technickou ukázku.
         </p>
         <div className="mt-4">
           <Table
@@ -99,7 +99,7 @@ export default function VyukaPage() {
       <section id="workshopy" aria-labelledby="workshopy-title" className="mt-10 scroll-mt-24">
         <h2 id="workshopy-title" className="text-2xl font-bold">Workshopy</h2>
         <p className="mt-3 leading-7 text-white/70">
-          Praktické workshopy, na kterých účastníci pracují na vlastních počítačích. Délku, vybavení a počet účastníků přizpůsobím zadání.
+          Na workshopech pracují účastníci na vlastních počítačích. Délku, potřebné vybavení i počet účastníků přizpůsobím zadání.
         </p>
         <div className="mt-4">
           <Table
@@ -113,7 +113,7 @@ export default function VyukaPage() {
       <section id="objednani" aria-labelledby="objednani-title" className="mt-10 scroll-mt-24">
         <h2 id="objednani-title" className="text-2xl font-bold">Objednání a cena</h2>
         <p className="mt-3 leading-7 text-white/70">
-          Cenu přednášky nebo workshopu stanovím podle rozsahu, místa a počtu účastníků. Pro veřejně prospěšné akce, knihovny a neziskové organizace je možné se domluvit na spolupráci bez honoráře. V poptávce uveďte téma, cílovou skupinu, počet účastníků a předpokládaný termín.
+          Cena přednášky nebo workshopu závisí na rozsahu, místě a počtu účastníků. U veřejně prospěšných akcí, v knihovnách a v neziskových organizacích se můžeme domluvit i na spolupráci bez honoráře. Napište mi téma, pro koho akce je, kolik bude účastníků a kdy by se měla konat.
         </p>
       </section>
     </div>

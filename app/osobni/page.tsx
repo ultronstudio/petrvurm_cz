@@ -3,7 +3,7 @@ import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
 import { pageGraph, pageMetadata } from '@/lib/seo';
 
-const description = 'Osobní tvorba Petra Vurma: hry, knihy, trička, používané technologie a historie vlastních projektů.';
+const description = 'Osobní tvorba Petra Vurma: hry, merch a přehled vlastních projektů za ta léta.';
 
 export const metadata = pageMetadata({ title: 'Osobní', description, path: '/osobni' });
 
@@ -15,13 +15,13 @@ const jsonLd = pageGraph({
 });
 
 const history: [string, string][] = [
-  ['2017', 'Začátek programování v kroužku tvorby webových stránek.'],
-  ['2020', 'Vznik FakeTube a webu BressKamp.'],
-  ['2021', 'Začátek studia na SPŠ, SOŠ a SOU Hradec Králové.'],
-  ['2023', 'Program Ivan ve studentském programátorském týmu.'],
-  ['2024', 'Začátek podnikání, prohlížečové rozšíření HopHub a první verze webu petrvurm.cz.'],
-  ['2025', 'Twitch chatbot Red Light, Green Light a webová aplikace MeGen.'],
-  ['2026', 'Ukončení projektu FakeTube, začátek studia na SPŠE a VOŠ Pardubice.'],
+  ['2017', 'Začal jsem programovat v kroužku tvorby webových stránek.'],
+  ['2020', 'Vznikly FakeTube a web BressKamp.'],
+  ['2021', 'Nastoupil jsem na SPŠ, SOŠ a SOU Hradec Králové.'],
+  ['2023', 'Se studentským týmem jsme dělali program Ivan.'],
+  ['2024', 'Začal jsem podnikat. Vzniklo rozšíření HopHub a první verze tohoto webu.'],
+  ['2025', 'Twitch chatbot Red Light, Green Light a aplikace MeGen.'],
+  ['2026', 'Ukončil jsem FakeTube a nastoupil na SPŠE a VOŠ Pardubice.'],
 ];
 
 export default function Osobni() {
@@ -30,38 +30,28 @@ export default function Osobni() {
       <JsonLd data={jsonLd} />
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Osobní</h1>
       <p className="mt-4 leading-7 text-white/70">
-        Věci, které nejsou zakázkou: hry, knihy, trička a přehled toho, co jsem za léta vytvořil. Pracovní nabídka je v sekci Služby, profesní údaje na stránce <Link href="/o-mne" className="text-primary hover:underline">O mně</Link>.
+        Tady jsou věci, které nejsou zakázkou: hry, merch a přehled toho, co jsem za ta léta vytvořil.
       </p>
 
       <section className="mt-10" aria-labelledby="hry">
         <h2 id="hry" className="text-2xl font-bold">Hry</h2>
-        <ul className="mt-4 space-y-3 leading-7 text-white/75">
-          <li>
-            <Link href="/projekty/shadowless" className="text-primary hover:underline">Shadowless</Link> – herní projekt.
-          </li>
-          <li>
-            <a href="/hry/alikovo-pexeso/index.html" className="text-primary hover:underline">Alíkovo pexeso</a> – pexeso hratelné v prohlížeči. Hledáte stejné dvojice obrázků, počítá se čas i počet pokusů a obtížnost se volí podle počtu párů. Hru lze také <a href="/hry/alikovo-pexeso.zip" className="text-primary hover:underline">stáhnout jako archiv</a>.
-          </li>
-        </ul>
-      </section>
-
-
-      <section className="mt-10" aria-labelledby="tricka">
-        <h2 id="tricka" className="text-2xl font-bold">Trička</h2>
-        <p className="mt-4 leading-7 text-white/75">
-          Vlastní návrhy triček, například <em>Pozor, ajťák!</em>, jsou v <Link href="/m" prefetch={false} className="text-primary hover:underline">obchodě na petrvurm.t-shock.eu</Link>.
+        <p className="mt-3 leading-7 text-white/75">
+          <Link href="/projekty/shadowless" className="text-primary hover:underline">Shadowless</Link> je psychologický horor z pohledu první osoby, který vyvíjím v Unreal Engine 5.
+        </p>
+        <p className="mt-3 leading-7 text-white/75">
+          <a href="https://www.alik.cz/h/alikovo-pexeso" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Alíkovo pexeso</a> je hra na procvičení paměti. Hledáte v ní stejné dvojice obrázků, počítá se čas i počet pokusů a obtížnost se volí podle počtu párů.
         </p>
       </section>
 
-      <section className="mt-10" aria-labelledby="technologie">
-        <h2 id="technologie" className="text-2xl font-bold">Technologie, se kterými pracuji</h2>
-        <p className="mt-4 leading-7 text-white/75">
-          PHP, Laravel, Livewire, JavaScript, TypeScript, React, Next.js, Node.js, C#, .NET, Python, SQL (MariaDB), Linux, Docker a Git.
+      <section className="mt-10" aria-labelledby="merch">
+        <h2 id="merch" className="text-2xl font-bold">Merch</h2>
+        <p className="mt-3 leading-7 text-white/75">
+          Vlastní návrhy, například trička <em>Pozor, ajťák!</em>, najdete na <Link href="/m" prefetch={false} className="text-primary hover:underline">petrvurm.cz/m</Link>.
         </p>
       </section>
 
       <section className="mt-10" aria-labelledby="historie">
-        <h2 id="historie" className="text-2xl font-bold">Historie tvorby</h2>
+        <h2 id="historie" className="text-2xl font-bold">Co a kdy vzniklo</h2>
         <div className="mt-4">
           <Table caption="Přehled let a projektů" columns={['Rok', 'Co se dělo']} rows={history} />
         </div>

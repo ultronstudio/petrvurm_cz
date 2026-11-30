@@ -6,7 +6,7 @@ Tento soubor čtou Claude Code, Codex i další nástroje. Platí pro každou zm
 
 Web představuje konkrétního člověka, Petra Vurma: programátora, poskytovatele IT služeb, lektora a autora vlastních projektů. Slouží jako osobní web, profesní prezentace, portfolio a komerční nabídka pro jednotlivce, domácnosti i firmy (včetně B2B subdodávek).
 
-Není to web digitální agentury a nesmí se tak vyvíjet. Obsah pokrývá programování, IT servis a správu IT, kybernetickou bezpečnost, výuku, přednášky a workshopy, dobrovolnické aktivity, projekty, blog a osobní tvorbu (hry, knihy).
+Není to web digitální agentury a nesmí se tak vyvíjet. Obsah pokrývá programování, IT servis a správu IT, kybernetickou bezpečnost, výuku, přednášky a workshopy, dobrovolnické aktivity, projekty, blog a osobní tvorbu (hry, merch). Nepublikovat nedokončená díla ani jejich názvy (web je open source).
 
 ## Design
 
@@ -18,7 +18,8 @@ Není to web digitální agentury a nesmí se tak vyvíjet. Obsah pokrývá prog
 - Hlavní navigace zůstává na desktopu viditelná. Žádné celoplošné animované menu.
 - Odkazy na profily (GitHub, LinkedIn, Facebook, Instagram) jsou jen v patičce, na stránkách se neopakují.
 - E-mail a telefon se na stránkách neopakují (jsou v patičce a na stránce Kontakt). Výjimka: stránka Kontakt a funkční formuláře typu kalkulačka.
-- Delší seznamy (např. projekty) dělit filtrem nebo záložkami, ne jedním dlouhým výpisem.
+- Delší seznamy (např. projekty) dělit filtrem nebo záložkami, ne jedním dlouhým výpisem. Panel záložky nemá vlastní nadpis opakující název záložky; projekty jsou v něm jednoduché karty.
+- Název projektu SOVA se píše velkými písmeny.
 - Preferovat odstavce, seznamy, tabulky, běžné textové odkazy, skutečné fotografie a screenshoty aplikací. Žádné generované dekorativní obrázky.
 - Animace a interaktivita jen tam, kde mají funkční přínos.
 - Pokud je nějaký generický vzor zbytečný, odstranit ho a nenahrazovat jiným dekorativním vzorem.
