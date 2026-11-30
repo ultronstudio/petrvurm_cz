@@ -2,7 +2,6 @@ import LearningCalculator from '@/components/LearningCalculator/LearningCalculat
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
 import { GROUP_TOPICS, TEACHING_MAX_PRICE, TEACHING_MIN_PRICE, TEACHING_TOPICS } from '@/lib/teaching';
-import { mailto } from '@/lib/identity';
 import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
@@ -114,10 +113,7 @@ export default function VyukaPage() {
       <section id="objednani" aria-labelledby="objednani-title" className="mt-10 scroll-mt-24">
         <h2 id="objednani-title" className="text-2xl font-bold">Objednání a cena</h2>
         <p className="mt-3 leading-7 text-white/70">
-          Cenu přednášky nebo workshopu stanovím podle rozsahu, místa a počtu účastníků. Pro veřejně prospěšné akce, knihovny a neziskové organizace je možné se domluvit na spolupráci bez honoráře. Do e-mailu napište téma, cílovou skupinu, počet účastníků a předpokládaný termín.
-        </p>
-        <p className="mt-4">
-          <a href={mailto('Přednášky a workshopy')} className="text-primary hover:underline">Poptat přednášku nebo workshop</a>
+          Cenu přednášky nebo workshopu stanovím podle rozsahu, místa a počtu účastníků. Pro veřejně prospěšné akce, knihovny a neziskové organizace je možné se domluvit na spolupráci bez honoráře. V poptávce uveďte téma, cílovou skupinu, počet účastníků a předpokládaný termín.
         </p>
       </section>
     </div>

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { SITE_URL, type CityConfig, type Service } from '@/site.config';
 import { calculateLocalServicePrice, formatPrice, formatPriceSpec } from '@/lib/pricing';
-import { mailto } from '@/lib/identity';
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
 import { PERSON_ID, pageGraph } from '@/lib/seo';
@@ -109,10 +108,6 @@ export default function CityServicesClient({ city, services, cityConfig }: CityS
         {' '}Další služby jsou na stránce <Link href="/it-servis" className="text-primary hover:underline">IT servis a správa IT</Link>.
       </p>
 
-      <p className="mt-8 text-white/70">
-        Dotaz k servisu v lokalitě {city}:{' '}
-        <a href={mailto(`IT servis – ${city}`)} className="text-primary hover:underline">napsat e-mail</a>
-      </p>
     </div>
   );
 }

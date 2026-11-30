@@ -79,6 +79,22 @@ test('kód nepoužívá zakázané designové vzory', () => {
   assert.deepEqual(hits, []);
 });
 
+test('texty se neoddělují tečkami (·), odkazy a údaje jsou samostatné řádky nebo věty', () => {
+  const hits = [];
+  for (const file of walk(join(root, 'app'), ['.tsx']).concat(walk(join(root, 'components'), ['.tsx']))) {
+    if (readFileSync(file, 'utf8').includes('·')) hits.push(relative(root, file));
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('odkazy na profily (GitHub, LinkedIn, Facebook, Instagram) jsou jen v patičce', () => {
+  const hits = [];
+  for (const file of walk(join(root, 'app'), ['.tsx'])) {
+    if (/IDENTITY\.profiles|github\.com\/ultronstudio|linkedin\.com|facebook\.com|instagram\.com/.test(readFileSync(file, 'utf8'))) hits.push(relative(root, file));
+  }
+  assert.deepEqual(hits, []);
+});
+
 test('robots.ts neblokuje /_next/', () => {
   const robots = readFileSync(join(root, 'app/robots.ts'), 'utf8');
   assert.ok(!/disallow/i.test(robots) || !robots.includes('_next'), 'robots.ts nesmí blokovat /_next/');

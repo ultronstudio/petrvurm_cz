@@ -3,7 +3,6 @@ import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
 import { getAllCities, SITE_URL } from '@/site.config';
 import { IT_SERVICE_GROUPS, getItServicePrice } from '@/lib/services';
-import { mailto } from '@/lib/identity';
 import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
 
 const description = 'IT servis a správa IT: počítače, domácí a menší firemní sítě, Mesh Wi-Fi, Linux servery, Docker, domény a zálohování. Osobní zásahy po domluvě, vzdálená pomoc.';
@@ -94,10 +93,6 @@ export default function ItServis() {
         )}
       </section>
 
-      <p className="mt-10 text-white/70">
-        Poptávka:{' '}
-        <a href={mailto('IT servis')} className="text-primary hover:underline">{'kontakt@petrvurm.cz'}</a>
-      </p>
     </div>
   );
 }

@@ -13,8 +13,12 @@ Není to web digitální agentury a nesmí se tak vyvíjet. Obsah pokrývá prog
 - Zachovat primární barvu `#00B7EF` a stávající tmavý základ (`#111113`, `#0B0C0E`). Nevytvářet nové logo.
 - Preferovat čitelná, kompaktní rozložení podle obsahu. Každá stránka může mít vlastní rozložení; nepoužívat jednu šablonu z opakovaných sekcí a karet.
 - Nadpis obsahuje jen skutečný název stránky, sekce, projektu nebo tématu. Nad nadpisy nikdy nepřidávat eyebrows, kickery, overlines, štítky, data, kategorie ani stavové odznaky. Datum, kategorii a stav psát pod nadpis nebo do tabulky.
-- Nepoužívat: umělé zalamování nadpisů, příliš velké hero sekce, dekorativní gradienty a záře, glassmorphism, vlastní kurzory a loadery, scrollovací animace, bento gridy a karty jako výchozí layout, nadměrně zaoblené karty, dekorativní ikonky, opakovaná CTA, marketingové statistiky bez dat.
+- Odkazy a údaje neoddělovat tečkami (`A · B · C`). Psát je jako samostatné řádky, seznam nebo větu s čárkami. Hlídá `npm test`.
+- Nepoužívat: umělé zalamování nadpisů, příliš velké hero sekce, dekorativní gradienty a záře, glassmorphism, vlastní kurzory a loadery, scrollovací animace, bento gridy a karty jako výchozí layout, nadměrně zaoblené karty, dekorativní ikonky (výjimka: značky platforem GitHub, LinkedIn, Facebook a Instagram v patičce, bez textu, s `aria-label`), opakovaná CTA, marketingové statistiky bez dat.
 - Hlavní navigace zůstává na desktopu viditelná. Žádné celoplošné animované menu.
+- Odkazy na profily (GitHub, LinkedIn, Facebook, Instagram) jsou jen v patičce, na stránkách se neopakují.
+- E-mail a telefon se na stránkách neopakují (jsou v patičce a na stránce Kontakt). Výjimka: stránka Kontakt a funkční formuláře typu kalkulačka.
+- Delší seznamy (např. projekty) dělit filtrem nebo záložkami, ne jedním dlouhým výpisem.
 - Preferovat odstavce, seznamy, tabulky, běžné textové odkazy, skutečné fotografie a screenshoty aplikací. Žádné generované dekorativní obrázky.
 - Animace a interaktivita jen tam, kde mají funkční přínos.
 - Pokud je nějaký generický vzor zbytečný, odstranit ho a nenahrazovat jiným dekorativním vzorem.

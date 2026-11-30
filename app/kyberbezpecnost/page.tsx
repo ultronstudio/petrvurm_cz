@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
-import { mailto } from '@/lib/identity';
 import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
@@ -63,9 +62,6 @@ export default function Kyberbezpecnost() {
           <li>Výstupem je přehled zjištění a doporučení. Opravy mohou být samostatnou prací.</li>
           <li>Cenu stanovím podle rozsahu, viz <Link href="/cenik" className="text-primary hover:underline">ceník</Link>.</li>
         </ul>
-        <p className="mt-6 leading-7 text-white/70">
-          Poptávka: <a href={mailto('Kybernetická bezpečnost')} className="text-primary hover:underline">kontakt@petrvurm.cz</a>. Uveďte, co se má zkontrolovat, kdo je vlastníkem systému a jaký rozsah požadujete.
-        </p>
       </section>
     </div>
   );

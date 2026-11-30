@@ -4,7 +4,7 @@ import Table from '@/components/Ui/Table';
 import { ALL_SERVICES } from '@/lib/services';
 import { BASE_HOURLY_RATE, PRICE_ON_REQUEST, formatPrice, formatPriceSpec } from '@/lib/pricing';
 import { TEACHING_TOPICS } from '@/lib/teaching';
-import { IDENTITY, mailto } from '@/lib/identity';
+import { IDENTITY } from '@/lib/identity';
 import { pageGraph, pageMetadata } from '@/lib/seo';
 
 const description = `Ceník: programování ${BASE_HOURLY_RATE} Kč za hodinu, IT servis, výuka a technické konzultace. Neověřené ceny jsou uvedeny jako individuální.`;
@@ -102,10 +102,6 @@ export default function Cenik() {
           <Table caption="Ceny přednášek a workshopů" columns={['Služba', 'Cena']} rows={withNote(events)} alignLastRight />
         </div>
       </section>
-
-      <p className="mt-10 leading-7 text-white/70">
-        Dotaz k ceně: <a href={mailto('Dotaz k ceně')} className="text-primary hover:underline">{IDENTITY.email}</a>
-      </p>
     </div>
   );
 }

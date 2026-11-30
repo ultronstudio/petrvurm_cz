@@ -184,7 +184,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <Link href={'/blog?tema=' + encodeURIComponent(topicToSlug(topic))} className="hover:text-primary">
                     {topic}
                   </Link>
-                  {index < post.topics.length - 1 ? ' · ' : ''}
+                  {index < post.topics.length - 1 ? ', ' : ''}
                 </span>
               ))}
             </p>

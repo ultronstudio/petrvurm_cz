@@ -48,7 +48,7 @@ export default function Kontakt() {
       </section>
 
       <p className="mt-10 text-sm text-white/60">
-        <strong className="text-white/80">{IDENTITY.name}</strong> · IČ: {IDENTITY.ico} · {IDENTITY.vatStatus}
+        <strong className="text-white/80">{IDENTITY.name}</strong>, IČ: {IDENTITY.ico}, {IDENTITY.vatStatus}
       </p>
     </div>
   );

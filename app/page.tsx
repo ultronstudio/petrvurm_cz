@@ -69,13 +69,6 @@ export default function Home() {
             Programování se věnuji od roku {IDENTITY.programmingSince}, od roku {IDENTITY.businessSince} podnikám. Vyvíjím software, udržuji existující aplikace, spravuji počítače, sítě a servery, učím programování a zabývám se bezpečností IT.
           </p>
           <p className="mt-3 leading-7 text-white/70">Kromě zakázek pracuji na vlastních aplikacích, hrách a dalších projektech.</p>
-          <p className="mt-4 text-sm">
-            <Link href="/o-mne" className="text-primary hover:underline">O mně</Link>
-            {' · '}
-            <a href={IDENTITY.profiles.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">GitHub</a>
-            {' · '}
-            <a href={IDENTITY.profiles.linkedin} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LinkedIn</a>
-          </p>
         </div>
         <Image
           src={IDENTITY.portrait}

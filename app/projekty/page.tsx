@@ -1,7 +1,6 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
-import { getProjectGroups, getProjects } from '@/lib/projects';
+import ProjectTabs from '@/components/Projects/ProjectTabs';
+import { getProjectGroups } from '@/lib/projects';
 import { SITE_URL } from '@/site.config';
 import { PERSON_ID, absoluteUrl, pageGraph, pageMetadata } from '@/lib/seo';
 
@@ -51,45 +50,18 @@ export default function Projekty() {
       <JsonLd data={jsonLd} />
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Projekty</h1>
       <p className="mt-4 max-w-2xl leading-7 text-white/70">
-        Zakázky, vlastní aplikace, školní projekty a experimenty. U každého projektu je uveden stav a můj podíl na práci. Projekty bez podrobností zatím nemají širší popis.
+        Zakázky, vlastní aplikace, školní projekty a experimenty. Projekty jsou rozdělené do záložek podle druhu a stavu.
       </p>
 
-      {groups.map((group) => (
-        <section key={group.id} className="mt-12" aria-labelledby={`skupina-${group.id}`}>
-          <h2 id={`skupina-${group.id}`} className="text-2xl font-bold">{group.title}</h2>
-          <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
-            {group.projects.map((project) => (
-              <li key={project.slug} className="flex gap-4 py-5">
-                {project.previewImage && (
-                  <Link href={`/projekty/${project.slug}`} className="hidden shrink-0 sm:block" tabIndex={-1} aria-hidden="true">
-                    <Image
-                      src={project.previewImage}
-                      alt=""
-                      width={160}
-                      height={100}
-                      className="aspect-[8/5] w-40 rounded-md border border-white/10 object-cover"
-                      sizes="160px"
-                    />
-                  </Link>
-                )}
-                <div className="min-w-0">
-                  <h3 className="text-lg font-semibold">
-                    <Link href={`/projekty/${project.slug}`} className="hover:text-primary">{project.title}</Link>
-                  </h3>
-                  <p className="mt-1 leading-6 text-white/70">{project.description}</p>
-                  {(project.status || project.technologies.length > 0) && (
-                    <p className="mt-1 text-sm text-white/50">
-                      {[project.status, project.technologies.join(', ')].filter(Boolean).join(' · ')}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ProjectTabs
+        groups={groups.map((group) => ({
+          id: group.id,
+          title: group.title,
+          label: group.label,
+          projects: group.projects.map(({ slug, title, description, status, technologies, previewImage }) => ({ slug, title, description, status, technologies, previewImage })),
+        }))}
+      />
 
-      <p className="mt-10 text-sm text-white/50">Celkem {getProjects().filter((project) => project.listed).length} projektů. Další zdrojové kódy jsou na <a href="https://github.com/ultronstudio" className="text-primary hover:underline">GitHubu</a>.</p>
     </div>
   );
 }

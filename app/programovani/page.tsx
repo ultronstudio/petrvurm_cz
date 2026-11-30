@@ -2,7 +2,6 @@ import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
 import { BASE_HOURLY_RATE, formatPrice } from '@/lib/pricing';
-import { mailto } from '@/lib/identity';
 import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
@@ -92,9 +91,6 @@ export default function Programovani() {
         </p>
         <p className="mt-3 leading-7 text-white/70">
           Ukázky práce jsou v <Link href="/projekty" className="text-primary hover:underline">projektech</Link>, například údržba e-shopu Ráj vlny nebo firemní web BressKamp.
-        </p>
-        <p className="mt-6 leading-7 text-white/70">
-          Poptávku pošlete e-mailem: <a href={mailto('Programování')} className="text-primary hover:underline">kontakt@petrvurm.cz</a>.
         </p>
       </section>
     </div>

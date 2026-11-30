@@ -68,15 +68,6 @@ export default function OMne() {
           Zakázky a údržbu existujících aplikací popisuji v <Link href="/projekty" className="text-primary hover:underline">projektech</Link>. Mimo zakázky pracuji na vlastních aplikacích, hrách a experimentech, o kterých píšu také na <Link href="/blog" className="text-primary hover:underline">blogu</Link>. Hry, knihy a další osobní tvorba jsou na stránce <Link href="/osobni" className="text-primary hover:underline">Osobní</Link>.
         </p>
       </section>
-
-      <section className="mt-10" aria-labelledby="odkazy">
-        <h2 id="odkazy" className="text-2xl font-bold">Odkazy</h2>
-        <ul className="mt-4 space-y-2 leading-7">
-          <li><a href={IDENTITY.profiles.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">GitHub</a> – zdrojové kódy</li>
-          <li><a href={IDENTITY.profiles.linkedin} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LinkedIn</a> – profesní profil</li>
-        </ul>
-        <p className="mt-6 leading-7 text-white/75">Kontakt: <Link href="/kontakt" className="text-primary hover:underline">{IDENTITY.email}</Link></p>
-      </section>
     </div>
   );
 }

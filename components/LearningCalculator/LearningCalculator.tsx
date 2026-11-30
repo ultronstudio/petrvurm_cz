@@ -50,7 +50,7 @@ export default function LearningCalculator() {
         <select className={selectClass} value={selectedTopicId ?? ''} onChange={(event) => setSelectedTopicId(event.target.value)}>
           <option value="">Vyberte téma</option>
           {TEACHING_TOPICS.map((topic) => (
-            <option key={topic.id} value={topic.id}>{topic.name} · {topic.price === null ? 'cena po domluvě' : formatCurrency(topic.price)}</option>
+            <option key={topic.id} value={topic.id}>{topic.name} ({topic.price === null ? 'cena po domluvě' : formatCurrency(topic.price)})</option>
           ))}
         </select>
       </label>

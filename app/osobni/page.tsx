@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
-import { IDENTITY } from '@/lib/identity';
 import { pageGraph, pageMetadata } from '@/lib/seo';
 
 const description = 'Osobní tvorba Petra Vurma: hry, knihy, trička, používané technologie a historie vlastních projektů.';
@@ -67,15 +66,6 @@ export default function Osobni() {
           <Table caption="Přehled let a projektů" columns={['Rok', 'Co se dělo']} rows={history} />
         </div>
         <p className="mt-4 leading-7 text-white/75">Podrobnosti jsou u jednotlivých <Link href="/projekty" className="text-primary hover:underline">projektů</Link>.</p>
-      </section>
-
-      <section className="mt-10" aria-labelledby="odkazy">
-        <h2 id="odkazy" className="text-2xl font-bold">Další místa</h2>
-        <ul className="mt-4 space-y-2 leading-7 text-white/75">
-          <li><a href={IDENTITY.profiles.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">GitHub</a></li>
-          <li><a href={IDENTITY.profiles.instagram} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Instagram</a></li>
-          <li><a href={IDENTITY.profiles.facebook} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Facebook</a></li>
-        </ul>
       </section>
     </div>
   );

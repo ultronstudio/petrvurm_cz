@@ -176,7 +176,16 @@ export function getFeaturedProjects(): Project[] {
   return getProjects().filter((project) => project.featured && project.listed);
 }
 
-export type ProjectGroup = { id: string; title: string; projects: Project[] };
+export type ProjectGroup = { id: string; title: string; label: string; projects: Project[] };
+
+const GROUP_LABELS: Record<string, string> = {
+  commercial: 'Komerční',
+  own: 'Vlastní',
+  school: 'Školní a týmové',
+  'open-source': 'Open source',
+  experimental: 'Experimentální',
+  discontinued: 'Ukončené',
+};
 
 /** Projekty pro výpis: ukončené jsou ve vlastní skupině na konci, ostatní podle kategorie. */
 export function getProjectGroups(): ProjectGroup[] {
@@ -187,9 +196,10 @@ export function getProjectGroups(): ProjectGroup[] {
   const groups: ProjectGroup[] = (Object.keys(PROJECT_CATEGORIES) as ProjectCategory[]).map((category) => ({
     id: category,
     title: PROJECT_CATEGORIES[category],
+    label: GROUP_LABELS[category],
     projects: active.filter((project) => project.category === category),
   }));
-  groups.push({ id: 'discontinued', title: 'Ukončené projekty', projects: discontinued });
+  groups.push({ id: 'discontinued', title: 'Ukončené projekty', label: GROUP_LABELS.discontinued, projects: discontinued });
 
   return groups.filter((group) => group.projects.length > 0);
 }
