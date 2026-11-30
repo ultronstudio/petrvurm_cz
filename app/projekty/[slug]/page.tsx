@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/Ui/JsonLd';
 import MarkdownContent from '@/components/Markdown/MarkdownContent';
-import { PROJECT_CATEGORIES, getLicenseUrl, getProject, getProjects } from '@/lib/projects';
+import { PROJECT_CATEGORIES, getLicenseUrl, getProject, getProjects, type Project } from '@/lib/projects';
 import { SITE_URL } from '@/site.config';
 import { PERSON_ID, absoluteUrl, pageGraph, pageMetadata } from '@/lib/seo';
 
@@ -31,16 +31,11 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   });
 }
 
-export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
-  const project = getProject(slug);
-  if (!project) notFound();
-
-  const path = `/projekty/${slug}`;
+function buildProjectJsonLd(project: Project, path: string) {
   const projectId = `${SITE_URL}${path}#project`;
   const licenseUrl = getLicenseUrl(project.licence);
 
-  const jsonLd = pageGraph({
+  return pageGraph({
     path,
     name: project.title,
     description: project.description,
@@ -67,7 +62,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     ],
   });
 
-  const details: [string, React.ReactNode][] = [
+}
+
+function buildDetails(project: Project): [string, React.ReactNode][] {
+  return [
     ['Kategorie', PROJECT_CATEGORIES[project.category]],
     ['Stav', project.status],
     ['Moje role', project.role],
@@ -84,10 +82,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       ) : '',
     ],
   ];
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  const path = `/projekty/${slug}`;
+  const details = buildDetails(project);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 md:px-6 md:py-14">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={buildProjectJsonLd(project, path)} />
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{project.title}</h1>
       <p className="mt-3 max-w-2xl leading-7 text-white/70">{project.description}</p>
 

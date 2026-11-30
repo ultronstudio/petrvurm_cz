@@ -76,51 +76,73 @@ function boolValue(data: Record<string, unknown>, key: string, fallback: boolean
   return value;
 }
 
-function parseProject(file: string): (Project & { published: boolean }) {
-  const slug = file.replace(/\.md$/, '');
-  const { data, content } = matter(fs.readFileSync(path.join(PROJECTS_DIRECTORY, file), 'utf8'));
+type Frontmatter = Record<string, unknown>;
 
+function parseCategory(data: Frontmatter, file: string): ProjectCategory {
   const category = stringValue(data, 'category', file, true);
   if (!(category in PROJECT_CATEGORIES)) fail(file, `neznámá kategorie „${category}“ (povoleno: ${Object.keys(PROJECT_CATEGORIES).join(', ')}).`);
+  return category as ProjectCategory;
+}
 
+function parseState(data: Frontmatter, file: string): ProjectState | null {
   const state = stringValue(data, 'state', file);
   if (state && !(state in PROJECT_STATES)) fail(file, `neznámý stav „${state}“ (povoleno: ${Object.keys(PROJECT_STATES).join(', ')}).`);
+  return (state || null) as ProjectState | null;
+}
 
+function parseAuthorship(data: Frontmatter, file: string): Project['authorship'] {
   const authorship = stringValue(data, 'authorship', file) || 'author';
   if (authorship !== 'author' && authorship !== 'contributor') fail(file, 'pole „authorship“ musí být author nebo contributor.');
+  return authorship;
+}
 
+function parseTechnologies(data: Frontmatter, file: string): string[] {
   const technologies = data.technologies ?? [];
   if (!Array.isArray(technologies) || technologies.some((item) => typeof item !== 'string')) fail(file, 'pole „technologies“ musí být seznam textů.');
+  return technologies as string[];
+}
 
+function parsePreviewImage(data: Frontmatter, file: string): string {
   const previewImage = stringValue(data, 'previewImage', file);
   if (previewImage && !fs.existsSync(path.join(PUBLIC_DIRECTORY, previewImage))) fail(file, `obrázek „${previewImage}“ neexistuje v public/.`);
+  return previewImage;
+}
 
+function parseWebsite(data: Frontmatter, file: string): string {
   const website = stringValue(data, 'website', file);
   if (website && !/^https:\/\//.test(website)) fail(file, 'pole „website“ musí začínat https://.');
+  return website;
+}
 
+function parseOrder(data: Frontmatter, file: string): number {
   const order = data.order === undefined ? 100 : Number(data.order);
   if (!Number.isFinite(order)) fail(file, 'pole „order“ musí být číslo.');
+  return order;
+}
+
+function parseProject(file: string): (Project & { published: boolean }) {
+  const { data, content } = matter(fs.readFileSync(path.join(PROJECTS_DIRECTORY, file), 'utf8'));
 
   return {
-    slug,
+    slug: file.replace(/\.md$/, ''),
     title: stringValue(data, 'title', file, true),
     description: stringValue(data, 'description', file, true),
-    category: category as ProjectCategory,
+    category: parseCategory(data, file),
     status: stringValue(data, 'status', file),
-    state: (state || null) as ProjectState | null,
+    state: parseState(data, file),
     featured: boolValue(data, 'featured', false, file),
     index: boolValue(data, 'index', true, file),
     listed: boolValue(data, 'listed', true, file),
     published: boolValue(data, 'published', true, file),
-    previewImage,
-    technologies: technologies as string[],
-    website,
+    previewImage: parsePreviewImage(data, file),
+    technologies: parseTechnologies(data, file),
+    website: parseWebsite(data, file),
     created: stringValue(data, 'created', file),
     updated: stringValue(data, 'updated', file),
     licence: stringValue(data, 'licence', file),
     role: stringValue(data, 'role', file),
-    authorship,
-    order,
+    authorship: parseAuthorship(data, file),
+    order: parseOrder(data, file),
     content,
   };
 }
