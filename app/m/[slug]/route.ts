@@ -51,7 +51,7 @@ const merchLinks = new Map<string, string>(
   products.flatMap(({ target, aliases }) =>
     aliases.map(alias => [
       alias.toLowerCase(),
-      `${TSHOCK_BASE}${target}`,
+      new URL(target, `${TSHOCK_BASE}/`).toString(),
     ] as const),
   ),
 );

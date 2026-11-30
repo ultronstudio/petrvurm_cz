@@ -13,7 +13,7 @@ keywords:
   - "testovací článek"
   - "Markdown blog"
   - "Next.js"
-draft: false
+draft: true
 index: true
 ---
 

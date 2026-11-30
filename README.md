@@ -29,9 +29,7 @@ Vývojový server běží standardně na `http://localhost:3000`.
 
 Viz `.env.example`.
 
-- `MAPY_API_KEY` – serverový klíč pro Mapy.cz API. Nikdy nesmí být commitnutý do repozitáře.
 - `NEXT_PUBLIC_SITE_URL` – veřejná URL webu, v produkci `https://petrvurm.cz`.
-- `MAPY_REFERER` – volitelný referer/origin pro Mapy.cz klíč omezený na konkrétní doménu.
 
 Lokální hodnoty patří do `.env.local` nebo jiného ignorovaného env souboru.
 

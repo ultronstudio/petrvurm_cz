@@ -25,7 +25,7 @@ const featuredProjects = [
   },
   {
     href: '/projekty/raj-vlny',
-    image: '/images/projekty/raj-vlny.jpg',
+    image: '/images/projekty/raj-vlny.webp',
     title: 'Ráj vlny',
     text: 'Převzal jsem údržbu e-shopu s přízí a propojil jeho objednávky s platební bránou Comgate.',
   },
