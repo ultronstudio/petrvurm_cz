@@ -9,7 +9,9 @@ function getSitemapMeta(route: string): Pick<MetadataRoute.Sitemap[number], 'cha
   if (route.startsWith('/projekty/')) return { changeFrequency: 'monthly', priority: 0.8 };
   if (route === '/blog') return { changeFrequency: 'weekly', priority: 0.9 };
   if (route.startsWith('/blog/')) return { changeFrequency: 'monthly', priority: 0.8 };
-  if (route === '/vyuka' || route === '/kontakt' || route === '/o-mne') return { changeFrequency: 'monthly', priority: 0.8 };
+  if (['/programovani', '/it-servis', '/kyberbezpecnost', '/vyuka', '/cenik', '/kontakt'].includes(route)) return { changeFrequency: 'monthly', priority: 0.8 };
+  if (route === '/o-mne') return { changeFrequency: 'monthly', priority: 0.7 };
+  if (route === '/osobni') return { changeFrequency: 'monthly', priority: 0.5 };
   if (route === '/gdpr' || route === '/obchodni-podminky') return { changeFrequency: 'yearly', priority: 0.3 };
   if (route.startsWith('/it-servis/')) return { changeFrequency: 'monthly', priority: 0.5 };
   return { changeFrequency: 'monthly', priority: 0.7 };

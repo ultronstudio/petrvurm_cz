@@ -20,14 +20,16 @@ const jsonLd = pageGraph({
 
 const hourly = formatPriceSpec({ amount: BASE_HOURLY_RATE, unit: 'h' });
 
-const programming: [string, string, string][] = [
+type PriceRow = [string, string, string];
+
+const programming: PriceRow[] = [
   ['Programátorské práce', hourly, 'Vývoj, opravy, údržba a revize kódu.'],
   ['Vývoj celého projektu', 'podle zadání', 'Cenu stanovím po upřesnění zadání.'],
   ['Dlouhodobá správa softwaru', 'individuálně', 'Měsíční paušál nebo hodinová sazba podle dohody.'],
   ['Bezpečnostní kontrola a revize kódu', PRICE_ON_REQUEST, ''],
 ];
 
-const itService: [string, string, string][] = [
+const itService: PriceRow[] = [
   [ALL_SERVICES.mesh_wifi.title, formatPriceSpec(ALL_SERVICES.mesh_wifi.price), 'Hardware se účtuje zvlášť.'],
   [ALL_SERVICES.tiskarny_tv.title, formatPriceSpec(ALL_SERVICES.tiskarny_tv.price), ''],
   [ALL_SERVICES.it_konzultace.title, formatPriceSpec(ALL_SERVICES.it_konzultace.price), ''],
@@ -41,10 +43,19 @@ const teaching: [string, string][] = TEACHING_TOPICS.map((topic) => [
   topic.price === null ? 'po domluvě' : `${formatPrice(topic.price)} / 60 min`,
 ]);
 
-const events: [string, string, string][] = [
+const events: PriceRow[] = [
   ['Přednášky a workshopy', PRICE_ON_REQUEST, 'Záleží na místě a počtu účastníků.'],
   ['Veřejně prospěšné akce', 'po individuální dohodě', 'Pro knihovny a neziskové organizace je možná spolupráce bez honoráře.'],
 ];
+
+const withNote = (rows: PriceRow[]) =>
+  rows.map(([name, price, note]) => [
+    <span key={name}>
+      {name}
+      {note && <span className="mt-1 block text-xs font-normal text-white/50">{note}</span>}
+    </span>,
+    price,
+  ]);
 
 export default function Cenik() {
   return (
@@ -58,7 +69,7 @@ export default function Cenik() {
       <section className="mt-10" aria-labelledby="programovani">
         <h2 id="programovani" className="text-2xl font-bold">Programování a technické práce</h2>
         <div className="mt-4">
-          <Table caption="Ceny programování" columns={['Služba', 'Cena', 'Poznámka']} rows={programming} />
+          <Table caption="Ceny programování" columns={['Služba', 'Cena']} rows={withNote(programming)} alignLastRight />
         </div>
         <p className="mt-4 leading-7 text-white/70">
           Spolupráce může být hodinová, projektová se smluvní cenou, nebo dlouhodobá s měsíčním paušálem. Popis služeb je na stránce <Link href="/programovani" className="text-primary hover:underline">Programování</Link>.
@@ -68,7 +79,7 @@ export default function Cenik() {
       <section className="mt-10" aria-labelledby="it-servis">
         <h2 id="it-servis" className="text-2xl font-bold">IT servis a správa IT</h2>
         <div className="mt-4">
-          <Table caption="Ceny IT servisu" columns={['Služba', 'Cena práce', 'Poznámka']} rows={itService} />
+          <Table caption="Ceny IT servisu" columns={['Služba', 'Cena']} rows={withNote(itService)} alignLastRight />
         </div>
         <p className="mt-4 leading-7 text-white/70">
           Práce, dojezd a hardware se účtují odděleně. Dojezd v jednotlivých lokalitách je na stránkách <Link href="/it-servis" className="text-primary hover:underline">IT servisu</Link>.
@@ -88,7 +99,7 @@ export default function Cenik() {
       <section className="mt-10" aria-labelledby="akce">
         <h2 id="akce" className="text-2xl font-bold">Přednášky a workshopy</h2>
         <div className="mt-4">
-          <Table caption="Ceny přednášek a workshopů" columns={['Služba', 'Cena', 'Poznámka']} rows={events} />
+          <Table caption="Ceny přednášek a workshopů" columns={['Služba', 'Cena']} rows={withNote(events)} alignLastRight />
         </div>
       </section>
 

@@ -49,8 +49,14 @@ export default function ItServis() {
           <div className="mt-4">
             <Table
               caption={group.title}
-              columns={['Služba', 'Popis', 'Cena']}
-              rows={group.items.map((item) => [item.title, item.description, getItServicePrice(item)])}
+              columns={['Služba', 'Cena']}
+              rows={group.items.map((item) => [
+                <span key="t">
+                  {item.title}
+                  <span className="mt-1 block text-xs font-normal text-white/50">{item.description}</span>
+                </span>,
+                getItServicePrice(item),
+              ])}
               alignLastRight
             />
           </div>

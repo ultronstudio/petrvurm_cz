@@ -3,23 +3,22 @@ import './globals.css';
 import { Theme } from '@radix-ui/themes';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
+import JsonLd from '@/components/Ui/JsonLd';
 import { SITE_URL } from '@/site.config';
-import { personJsonLd, serializeJsonLd, websiteJsonLd } from '@/lib/seo';
-
-const title = 'Petr Vurm – tvorba webů a webových aplikací';
-const description = 'Petr Vurm – webový vývojář. Tvorba webových stránek, webových aplikací a softwaru na míru.';
+import { IDENTITY, SITE_DESCRIPTION, SITE_TITLE } from '@/lib/identity';
+import { DEFAULT_OG_IMAGE, personJsonLd, websiteJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: 'Petr Vurm',
+  applicationName: IDENTITY.name,
   title: {
-    default: title,
-    template: '%s | Petr Vurm',
+    default: SITE_TITLE,
+    template: `%s | ${IDENTITY.name}`,
   },
-  description,
-  authors: [{ name: 'Petr Vurm', url: '/o-mne' }],
-  creator: 'Petr Vurm',
-  publisher: 'Petr Vurm',
+  description: SITE_DESCRIPTION,
+  authors: [{ name: IDENTITY.name, url: '/o-mne' }],
+  creator: IDENTITY.name,
+  publisher: IDENTITY.name,
   robots: {
     index: true,
     follow: true,
@@ -35,14 +34,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'cs_CZ',
     url: SITE_URL,
-    siteName: 'Petr Vurm',
-    title,
-    description: 'Webové stránky, webové aplikace a software na míru.',
+    siteName: IDENTITY.name,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary',
-    title,
-    description: 'Webové stránky, webové aplikace a software na míru.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -58,8 +59,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="describedby" href="/llms.txt" />
       </head>
       <body className="bg-[#111113] p-[0.01px]">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(globalJsonLd) }} />
-        <Theme appearance="dark" accentColor="indigo" grayColor="slate" hasBackground panelBackground="translucent" radius="small" scaling="100%">
+        <JsonLd data={globalJsonLd} />
+        <Theme appearance="dark" accentColor="indigo" grayColor="slate" hasBackground panelBackground="solid" radius="small" scaling="100%">
           <Navbar />
           <main className="flow-root bg-background pt-16 text-foreground">{children}</main>
           <Footer />

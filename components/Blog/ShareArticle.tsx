@@ -77,7 +77,7 @@ function ShareDialog({ title, url, dialogRef, close, onClosed }: ShareDialogProp
   return (
     <dialog ref={dialogRef} aria-labelledby="article-share-title" onClose={onClosed}
       onClick={(event) => { if (event.target === event.currentTarget) close(); }}
-      className="w-[calc(100%-2rem)] max-w-lg rounded-lg border border-white/20 bg-[#19191c] p-0 text-white shadow-2xl backdrop:bg-black/75">
+      className="w-[calc(100%-2rem)] max-w-lg rounded-lg border border-white/20 bg-[#19191c] p-0 text-white backdrop:bg-black/75">
       <div className="p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
