@@ -76,6 +76,11 @@ for (const path of pages) {
     if (!hidden && !text && !imageAlt && !attr(match[1], 'aria-label')) fail(`${where}: odkaz ${href} bez textu`);
     if (!href || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('#')) continue;
     const url = new URL(href, new URL(path, base));
+    // Odkazy mimo web (včetně /m, které přesměrovává na obchod) se otevírají v nové záložce.
+    const leavesSite = (url.origin !== base.origin && url.origin !== 'https://petrvurm.cz') || url.pathname === '/m' || url.pathname.startsWith('/m/');
+    if (leavesSite && (attr(match[1], 'target') !== '_blank' || !/noopener/.test(attr(match[1], 'rel')))) {
+      fail(`${where}: odkaz mimo web ${href} nemá target="_blank" a rel="noopener"`);
+    }
     if (url.origin === base.origin || url.origin === 'https://petrvurm.cz') linkTargets.set(url.pathname, where);
   }
 }

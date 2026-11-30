@@ -46,7 +46,7 @@ export default function Osobni() {
       <section className="mt-10" aria-labelledby="merch">
         <h2 id="merch" className="text-2xl font-bold">Merch</h2>
         <p className="mt-3 leading-7 text-white/75">
-          Vlastní návrhy, například trička <em>Pozor, ajťák!</em>, najdete na <Link href="/m" prefetch={false} className="text-primary hover:underline">petrvurm.cz/m</Link>.
+          Vlastní návrhy, například trička <em>Pozor, ajťák!</em>, najdete na <a href="/m" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">petrvurm.cz/m</a>.
         </p>
       </section>
 

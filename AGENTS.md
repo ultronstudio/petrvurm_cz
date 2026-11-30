@@ -18,6 +18,7 @@ Není to web digitální agentury a nesmí se tak vyvíjet. Obsah pokrývá prog
 - Hlavní navigace zůstává na desktopu viditelná. Žádné celoplošné animované menu.
 - Odkazy na profily (GitHub, LinkedIn, Facebook, Instagram) jsou jen v patičce, na stránkách se neopakují.
 - E-mail a telefon se na stránkách neopakují (jsou v patičce a na stránce Kontakt). Výjimka: stránka Kontakt a funkční formuláře typu kalkulačka.
+- Všechny odkazy vedoucí mimo web, včetně `/m` (přesměrování na obchod s merchem), se otevírají v nové záložce (`target="_blank"` s `rel="noopener noreferrer"`). Hlídá `npm run check:site`.
 - Delší seznamy (např. projekty) dělit filtrem nebo záložkami, ne jedním dlouhým výpisem. Panel záložky nemá vlastní nadpis opakující název záložky; projekty jsou v něm jednoduché karty.
 - Název projektu SOVA se píše velkými písmeny.
 - Preferovat odstavce, seznamy, tabulky, běžné textové odkazy, skutečné fotografie a screenshoty aplikací. Žádné generované dekorativní obrázky.
