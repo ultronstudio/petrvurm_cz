@@ -133,8 +133,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               height={675}
               className="block aspect-video h-auto w-full max-w-full rounded-md border border-white/10 object-cover"
               priority
-              sizes="(min-width: 896px) 896px, 100vw"
-              unoptimized={/^https?:\/\//i.test(post.image)}
+              sizes="(min-width: 1440px) 930px, (min-width: 1024px) 65vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+              unoptimized={/^https?:\/\//i.test(post.image) && !/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[^?#]+$/.test(post.image)}
             />
             {(post.imageCaption || post.imageCredit) && (
               <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-xs leading-5 text-white/55">
