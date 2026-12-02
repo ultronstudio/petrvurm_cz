@@ -18,6 +18,13 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'petrvurm.cz',
       },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
+        port: '',
+        pathname: '/wikipedia/commons/**',
+        search: '',
+      },
     ],
   },
 };
