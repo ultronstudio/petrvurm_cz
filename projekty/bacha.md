@@ -1,6 +1,8 @@
 ---
 title: "Bacha!"
 description: "Mobilní aplikace pro detekci internetových podvodů."
+schemaType: MobileApplication
+applicationCategory: "Bezpečnostní aplikace"
 category: own
 state: ongoing
 status: "V testování"

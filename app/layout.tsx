@@ -6,7 +6,7 @@ import Footer from '@/components/Footer/Footer';
 import JsonLd from '@/components/Ui/JsonLd';
 import { SITE_URL } from '@/site.config';
 import { IDENTITY, SITE_DESCRIPTION, SITE_TITLE } from '@/lib/identity';
-import { DEFAULT_OG_IMAGE, personJsonLd, websiteJsonLd } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, businessJsonLd, personJsonLd, websiteJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 
 const globalJsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [personJsonLd, websiteJsonLd],
+  '@graph': [personJsonLd, businessJsonLd, websiteJsonLd],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

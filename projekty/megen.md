@@ -1,6 +1,8 @@
 ---
 title: "MeGen"
 description: "Webová aplikace pro generování memů pomocí AI."
+schemaType: WebApplication
+applicationCategory: "Generování memů"
 category: experimental
 state: completed
 status: "Dokončeno"

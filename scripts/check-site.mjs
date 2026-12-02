@@ -1,5 +1,10 @@
 // Kontrola běžícího webu: node scripts/check-site.mjs [http://localhost:8001]
 // Ověřuje sitemap, canonical, strukturovaná data, interní odkazy, obrázky, přesměrování a základní přístupnost.
+import { getProjects } from '../lib/projects.ts';
+import { getPublishedBlogPosts } from '../lib/blog.ts';
+import { STATIC_ROUTES } from '../lib/navigation.ts';
+import { MANUAL_CITIES_CONFIG } from '../lib/cities-config.ts';
+
 const ALLOWED_HOSTS = [/^localhost$/, /^127\.0\.0\.1$/, /^petrvurm\.cz$/, /^www\.petrvurm\.cz$/, /\.vercel\.app$/];
 
 /** Kontrola se spouští jen proti místnímu serveru, produkci nebo preview na Vercelu. */
@@ -28,6 +33,19 @@ function attr(tag, name) {
 const sitemap = await (await get('/sitemap.xml')).text();
 const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
 if (pages.length === 0) fail('sitemap neobsahuje žádné URL');
+if (new Set(pages).size !== pages.length) fail('sitemap obsahuje duplicitní URL');
+
+const projects = getProjects();
+const posts = getPublishedBlogPosts();
+const expectedPages = new Set([
+  ...STATIC_ROUTES,
+  ...projects.filter((project) => project.index).map((project) => '/projekty/' + project.slug),
+  ...posts.filter((post) => post.index).map((post) => '/blog/' + post.slug),
+  ...MANUAL_CITIES_CONFIG.map((city) => '/it-servis/' + city.slug),
+]);
+const actualPages = new Set(pages);
+for (const path of expectedPages) if (!actualPages.has(path)) fail(`v sitemap chybí ${path}`);
+for (const path of actualPages) if (!expectedPages.has(path)) fail(`v sitemap je neočekávaná URL ${path}`);
 
 const linkTargets = new Map(); // cílová cesta -> odkud
 const imageTargets = new Map();
@@ -64,13 +82,40 @@ for (const path of pages) {
   const levels = [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
   for (let i = 1; i < levels.length; i += 1) if (levels[i] > levels[i - 1] + 1) fail(`${where}: přeskočená úroveň nadpisu h${levels[i - 1]} → h${levels[i]}`);
 
-  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  const schemaNodes = [];
+  for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
-      JSON.parse(match[1]);
+      const data = JSON.parse(match[1]);
+      schemaNodes.push(...(data['@graph'] ?? [data]));
     } catch {
       fail(`${where}: neplatný JSON-LD`);
     }
   }
+
+  const types = new Set(schemaNodes.flatMap((node) => [node['@type']].flat()));
+  const requireType = (type) => { if (!types.has(type)) fail(`${where}: chybí JSON-LD ${type}`); };
+  requireType('Person');
+  requireType('Organization');
+  requireType('WebSite');
+  if (where !== '/') requireType('BreadcrumbList');
+  if (where === '/o-mne') requireType('ProfilePage');
+  else if (where === '/kontakt') requireType('ContactPage');
+  else if (['/cenik', '/projekty', '/osobni', '/blog'].includes(where)) requireType('CollectionPage');
+  else requireType('WebPage');
+  if (where === '/' || where === '/cenik' || where === '/vyuka') requireType('OfferCatalog');
+  if (where === '/projekty') requireType('ItemList');
+  if (where === '/blog') requireType('Blog');
+  if (where.startsWith('/blog/')) {
+    requireType('BlogPosting');
+    const post = posts.find((item) => where === '/blog/' + item.slug);
+    if (post?.newsArticle) requireType('NewsArticle');
+    else if (types.has('NewsArticle')) fail(`${where}: NewsArticle bez příznaku newsArticle`);
+  }
+  if (where.startsWith('/projekty/')) {
+    const project = projects.find((item) => where === '/projekty/' + item.slug);
+    if (project) requireType(project.schemaType);
+  }
+  if (['/programovani', '/it-servis', '/kyberbezpecnost', '/vyuka'].includes(where) || where.startsWith('/it-servis/')) requireType('Service');
 
   for (const tag of html.match(/<img\b[^>]*>/gi) ?? []) {
     if (!/\balt=/.test(tag)) fail(`${where}: <img> bez atributu alt`);
@@ -93,6 +138,16 @@ for (const path of pages) {
       fail(`${where}: odkaz mimo web ${href} nemá target="_blank" a rel="noopener"`);
     }
     if (url.origin === base.origin || url.origin === 'https://petrvurm.cz') linkTargets.set(url.pathname, where);
+  }
+}
+
+for (const path of [
+  ...projects.filter((project) => !project.index).map((project) => '/projekty/' + project.slug),
+  ...posts.filter((post) => !post.index).map((post) => '/blog/' + post.slug),
+]) {
+  const response = await get(path);
+  if (response.status !== 200 || !/<meta name="robots" content="[^"]*noindex/i.test(await response.text())) {
+    fail(`${path}: publikovaná stránka mimo index musí vracet 200 a noindex`);
   }
 }
 

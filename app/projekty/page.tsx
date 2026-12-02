@@ -2,7 +2,7 @@ import JsonLd from '@/components/Ui/JsonLd';
 import ProjectTabs from '@/components/Projects/ProjectTabs';
 import { getProjectGroups } from '@/lib/projects';
 import { SITE_URL } from '@/site.config';
-import { PERSON_ID, absoluteUrl, pageGraph, pageMetadata } from '@/lib/seo';
+import { absoluteUrl, pageGraph, pageMetadata, projectJsonLd } from '@/lib/seo';
 
 const description = 'Projekty Petra Vurma: zakázky a údržba, vlastní aplikace, školní a týmové projekty, open source a experimenty.';
 
@@ -30,14 +30,8 @@ export default function Projekty() {
           position: index + 1,
           url: `${SITE_URL}/projekty/${project.slug}`,
           item: {
-            '@type': 'CreativeWork',
-            '@id': `${SITE_URL}/projekty/${project.slug}#project`,
-            url: `${SITE_URL}/projekty/${project.slug}`,
-            name: project.title,
-            description: project.description,
+            ...projectJsonLd(project),
             image: project.previewImage ? absoluteUrl(project.previewImage) : undefined,
-            creator: project.authorship === 'author' ? { '@id': PERSON_ID } : undefined,
-            contributor: project.authorship === 'contributor' ? { '@id': PERSON_ID } : undefined,
             keywords: project.technologies.length ? project.technologies.join(', ') : undefined,
           },
         })),

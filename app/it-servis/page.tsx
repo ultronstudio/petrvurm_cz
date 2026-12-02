@@ -2,7 +2,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
 import { getAllCities, SITE_URL } from '@/site.config';
 import { IT_SERVICE_GROUPS } from '@/lib/services';
-import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
+import { BUSINESS_ID, pageGraph, pageMetadata, serviceOffer } from '@/lib/seo';
 
 const description = 'IT servis a správa IT: počítače, domácí a menší firemní sítě, Mesh Wi-Fi, Linux servery, Docker, domény a zálohování. Návštěvy po domluvě, pomoc i na dálku.';
 
@@ -25,10 +25,24 @@ export default function ItServis() {
         '@type': 'Service',
         '@id': serviceId,
         name: 'IT servis a správa IT',
+        description,
         serviceType: IT_SERVICE_GROUPS.flatMap((group) => group.items.map((item) => item.title)),
-        provider: { '@id': PERSON_ID },
+        provider: { '@id': BUSINESS_ID },
         url: `${SITE_URL}/it-servis`,
-        areaServed: cities.map((city) => ({ '@type': 'Place', name: city.name, url: `${SITE_URL}/it-servis/${city.slug}` })),
+        areaServed: cities.map((city) => ({ '@type': 'Place', name: city.name })),
+        providerMobility: 'dynamic',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'IT servis a správa IT',
+          itemListElement: IT_SERVICE_GROUPS.map((group) => ({
+            '@type': 'OfferCatalog',
+            name: group.title,
+            itemListElement: group.items.map((item) => serviceOffer({
+              name: item.title, description: item.description,
+              id: item.serviceId ? `${SITE_URL}/it-servis#service-${item.serviceId}` : undefined,
+            })),
+          })),
+        },
       },
     ],
   });

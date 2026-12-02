@@ -1,6 +1,8 @@
 ---
 title: "NoQ"
 description: "Informační systém pro správu virtuálních front."
+schemaType: SoftwareApplication
+applicationCategory: "Informační systém"
 category: school
 index: false
 order: 21

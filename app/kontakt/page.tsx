@@ -1,7 +1,7 @@
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
 import { IDENTITY, REQUEST_TYPES, mailto } from '@/lib/identity';
-import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
+import { BUSINESS_ID, pageGraph, pageMetadata } from '@/lib/seo';
 
 const description = 'Kontakt na Petra Vurma: e-mail a telefon pro poptávky programování, IT servisu, správy IT, kybernetické bezpečnosti, výuky, přednášek a workshopů.';
 
@@ -13,7 +13,7 @@ const jsonLd = pageGraph({
   description,
   type: 'ContactPage',
   crumbs: [{ name: 'Kontakt', path: '/kontakt' }],
-  mainEntityId: PERSON_ID,
+  mainEntityId: BUSINESS_ID,
 });
 
 export default function Kontakt() {

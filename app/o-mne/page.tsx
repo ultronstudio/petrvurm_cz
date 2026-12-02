@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import JsonLd from '@/components/Ui/JsonLd';
-import { IDENTITY } from '@/lib/identity';
-import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
+import { CREDENTIALS, IDENTITY } from '@/lib/identity';
+import { PERSON_ID, absoluteUrl, pageGraph, pageMetadata } from '@/lib/seo';
 
 const description = `Petr Vurm: programátor a poskytovatel IT služeb z Nechanic. Programování se věnuje od roku ${IDENTITY.programmingSince}, podniká od roku ${IDENTITY.businessSince}.`;
 
@@ -15,6 +15,16 @@ const jsonLd = pageGraph({
   type: 'ProfilePage',
   crumbs: [{ name: 'O mně', path: '/o-mne' }],
   mainEntityId: PERSON_ID,
+  extra: [{
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    hasCredential: CREDENTIALS.map((credential) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: credential.name,
+      url: absoluteUrl(credential.path),
+      recognizedBy: { '@type': 'Organization', name: credential.issuer },
+    })),
+  }],
 });
 
 export default function OMne() {
@@ -56,9 +66,9 @@ export default function OMne() {
       <section className="mt-10" aria-labelledby="certifikaty">
         <h2 id="certifikaty" className="text-2xl font-bold">Certifikáty</h2>
         <ul className="mt-4 space-y-2 leading-7">
-          <li><Link href="/docs/certificates/cisco/network-technician-career-path.pdf" target="_blank" className="text-primary hover:underline">Cisco Networking Academy – Network Technician Career Path</Link></li>
-          <li><Link href="/docs/certificates/cisco/javascript-essentials-1.pdf" target="_blank" className="text-primary hover:underline">Cisco Networking Academy – JavaScript Essentials 1</Link></li>
-          <li><Link href="/docs/certificates/dofe/bronze.pdf" target="_blank" className="text-primary hover:underline">DofE – bronzová úroveň</Link></li>
+          {CREDENTIALS.map((credential) => (
+            <li key={credential.path}><Link href={credential.path} target="_blank" className="text-primary hover:underline">{credential.name}</Link></li>
+          ))}
         </ul>
       </section>
 

@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/Ui/JsonLd';
 import MarkdownContent from '@/components/Markdown/MarkdownContent';
-import { PROJECT_CATEGORIES, getLicenseUrl, getProject, getProjects, type Project } from '@/lib/projects';
+import { PROJECT_CATEGORIES, getProject, getProjects, type Project } from '@/lib/projects';
 import { SITE_URL } from '@/site.config';
-import { PERSON_ID, absoluteUrl, pageGraph, pageMetadata } from '@/lib/seo';
+import { pageGraph, pageMetadata, projectJsonLd } from '@/lib/seo';
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 function buildProjectJsonLd(project: Project, path: string) {
   const projectId = `${SITE_URL}${path}#project`;
-  const licenseUrl = getLicenseUrl(project.licence);
 
   return pageGraph({
     path,
@@ -44,22 +43,7 @@ function buildProjectJsonLd(project: Project, path: string) {
       { name: project.title, path },
     ],
     mainEntityId: projectId,
-    extra: [
-      {
-        '@type': 'CreativeWork',
-        '@id': projectId,
-        url: `${SITE_URL}${path}`,
-        name: project.title,
-        description: project.description,
-        image: project.previewImage ? absoluteUrl(project.previewImage) : undefined,
-        inLanguage: 'cs-CZ',
-        creator: project.authorship === 'author' ? { '@id': PERSON_ID } : undefined,
-        contributor: project.authorship === 'contributor' ? { '@id': PERSON_ID } : undefined,
-        keywords: project.technologies.length ? project.technologies.join(', ') : undefined,
-        license: licenseUrl,
-        mainEntityOfPage: { '@id': `${SITE_URL}${path}#page` },
-      },
-    ],
+    extra: [projectJsonLd(project, true)],
   });
 
 }
@@ -70,9 +54,13 @@ function buildDetails(project: Project): [string, React.ReactNode][] {
     ['Stav', project.status],
     ['Moje role', project.role],
     ['Technologie', project.technologies.join(', ')],
+    ['Typ aplikace', project.applicationCategory],
+    ['Operační systémy', project.operatingSystems.join(', ')],
+    ['Verze', project.softwareVersion],
     ['Vytvořeno', project.created],
     ['Aktualizováno', project.updated],
     ['Licence', project.licence],
+    ['Zdrojový kód', project.codeRepository ? <a href={project.codeRepository} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Repozitář</a> : ''],
     [
       'Web',
       project.website ? (

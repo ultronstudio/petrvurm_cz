@@ -23,6 +23,13 @@ export const IDENTITY = {
   },
 } as const;
 
+/** Veřejně doložené certifikáty, zobrazené na profilu. */
+export const CREDENTIALS = [
+  { name: 'Cisco Networking Academy – Network Technician Career Path', path: '/docs/certificates/cisco/network-technician-career-path.pdf', issuer: 'Cisco Networking Academy' },
+  { name: 'Cisco Networking Academy – JavaScript Essentials 1', path: '/docs/certificates/cisco/javascript-essentials-1.pdf', issuer: 'Cisco Networking Academy' },
+  { name: 'DofE – bronzová úroveň', path: '/docs/certificates/dofe/bronze.pdf', issuer: 'DofE' },
+] as const;
+
 export const SOCIAL_LINKS = [
   { name: 'GitHub', href: IDENTITY.profiles.github },
   { name: 'LinkedIn', href: IDENTITY.profiles.linkedin },

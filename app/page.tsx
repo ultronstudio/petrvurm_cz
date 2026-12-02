@@ -6,7 +6,7 @@ import { getPublishedBlogPosts, formatBlogDate } from '@/lib/blog';
 import { IDENTITY, SITE_DESCRIPTION, SITE_TITLE, mailto } from '@/lib/identity';
 import { SERVICE_PAGES } from '@/lib/navigation';
 import { getFeaturedProjects } from '@/lib/projects';
-import { DEFAULT_OG_IMAGE, PERSON_ID, WEBSITE_ID, absoluteUrl } from '@/lib/seo';
+import { BUSINESS_ID, DEFAULT_OG_IMAGE, PERSON_ID, SERVICES_CATALOG_ID, WEBSITE_ID, absoluteUrl, projectJsonLd, serviceEntityId } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
 export const metadata: Metadata = {
@@ -28,32 +28,53 @@ export default function Home() {
   const projects = getFeaturedProjects();
   const latestPost = [...getPublishedBlogPosts()].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
 
+  const services = SERVICE_PAGES.map((service) => ({
+    '@type': 'Service',
+    '@id': serviceEntityId(service.href),
+    name: service.name,
+    description: service.summary,
+    url: absoluteUrl(service.href),
+    provider: { '@id': BUSINESS_ID },
+  }));
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${SITE_URL}/#homepage`,
-    url: SITE_URL,
-    name: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    inLanguage: 'cs-CZ',
-    isPartOf: { '@id': WEBSITE_ID },
-    author: { '@id': PERSON_ID },
-    about: { '@id': PERSON_ID },
-    mainEntity: { '@id': PERSON_ID },
-    mentions: [
-      ...SERVICE_PAGES.map((service) => ({
-        '@type': 'Service',
-        name: service.name,
-        description: service.summary,
-        url: absoluteUrl(service.href),
-        provider: { '@id': PERSON_ID },
-      })),
-      ...projects.map((project) => ({
-        '@type': 'CreativeWork',
-        '@id': `${SITE_URL}/projekty/${project.slug}#project`,
-        name: project.title,
-        url: `${SITE_URL}/projekty/${project.slug}`,
-      })),
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/#homepage`,
+        url: SITE_URL,
+        name: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        inLanguage: 'cs-CZ',
+        isPartOf: { '@id': WEBSITE_ID },
+        author: { '@id': PERSON_ID },
+        about: [{ '@id': PERSON_ID }, { '@id': BUSINESS_ID }],
+        mainEntity: { '@id': PERSON_ID },
+        mentions: [
+          ...services.map((service) => ({ '@id': service['@id'] })),
+          ...projects.map((project) => ({ '@id': `${SITE_URL}/projekty/${project.slug}#project` })),
+          ...(latestPost ? [{ '@id': `${SITE_URL}/blog/${latestPost.slug}#article` }] : []),
+        ],
+      },
+      {
+        '@type': 'OfferCatalog',
+        '@id': SERVICES_CATALOG_ID,
+        name: 'Služby',
+        itemListElement: services.map((service) => ({
+          '@type': 'Offer',
+          seller: { '@id': BUSINESS_ID },
+          itemOffered: { '@id': service['@id'] },
+        })),
+      },
+      ...services,
+      ...projects.map((project) => projectJsonLd(project)),
+      ...(latestPost ? [{
+        '@type': latestPost.newsArticle ? ['BlogPosting', 'NewsArticle'] : 'BlogPosting',
+        '@id': `${SITE_URL}/blog/${latestPost.slug}#article`,
+        headline: latestPost.title,
+        url: `${SITE_URL}/blog/${latestPost.slug}`,
+        datePublished: latestPost.publishedAt,
+      }] : []),
     ],
   };
 

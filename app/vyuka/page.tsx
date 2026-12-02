@@ -2,7 +2,7 @@ import LearningCalculator from '@/components/LearningCalculator/LearningCalculat
 import JsonLd from '@/components/Ui/JsonLd';
 import Table from '@/components/Ui/Table';
 import { GROUP_TOPICS, TEACHING_MIN_PRICE, TEACHING_TOPICS } from '@/lib/teaching';
-import { PERSON_ID, pageGraph, pageMetadata } from '@/lib/seo';
+import { BUSINESS_ID, pageGraph, pageMetadata, serviceOffer } from '@/lib/seo';
 import { SITE_URL } from '@/site.config';
 
 const description = `Doučování programování od ${TEACHING_MIN_PRICE} Kč za 60 minut, mentoring, přednášky a workshopy pro školy, knihovny, firmy a veřejnost.`;
@@ -27,32 +27,33 @@ const jsonLd = pageGraph({
       '@type': 'Service',
       '@id': serviceId,
       name: 'Výuka, přednášky a workshopy',
+      description,
+      url: `${SITE_URL}/vyuka`,
       serviceType: 'Individuální výuka programování, mentoring, přednášky a workshopy',
-      provider: { '@id': PERSON_ID },
+      provider: { '@id': BUSINESS_ID },
       hasOfferCatalog: [{ '@id': individualCatalogId }, { '@id': groupCatalogId }],
     },
     {
       '@type': 'OfferCatalog',
       '@id': individualCatalogId,
       name: 'Individuální výuka programování',
-      itemListElement: TEACHING_TOPICS.map((topic) => ({
-        '@type': 'Offer',
-        seller: { '@id': PERSON_ID },
-        itemOffered: { '@type': 'Service', name: topic.name, description: topic.description, provider: { '@id': PERSON_ID } },
-        ...(topic.price === null
-          ? {}
-          : { priceSpecification: { '@type': 'UnitPriceSpecification', price: topic.price, priceCurrency: 'CZK', unitText: '60 minut' } }),
+      itemListElement: TEACHING_TOPICS.map((topic) => serviceOffer({
+        id: `${SITE_URL}/vyuka#teaching-${topic.id}`,
+        name: topic.name,
+        description: topic.description,
+        price: topic.price === null ? undefined : { amount: topic.price, unit: '60 min' },
       })),
     },
     {
       '@type': 'OfferCatalog',
       '@id': groupCatalogId,
       name: 'Přednášky a workshopy',
-      itemListElement: GROUP_TOPICS.map((topic) => ({
-        '@type': 'Service',
+      itemListElement: GROUP_TOPICS.map((topic) => serviceOffer({
+        id: `${SITE_URL}/vyuka#group-${topic.id}`,
         name: topic.name,
         description: topic.description,
-        provider: { '@id': PERSON_ID },
+        serviceType: topic.format === 'prednaska' ? 'Přednáška' : 'Workshop',
+        audience: topic.audience,
       })),
     },
   ],
