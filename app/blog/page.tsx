@@ -118,7 +118,7 @@ export default async function BlogPage({ searchParams }: { searchParams: BlogSea
               <article key={post.slug}>
                 {post.image && (
                   <Link href={`/blog/${post.slug}`} className="block">
-                    <Image src={post.image} alt={post.imageAlt} width={900} height={506} className="aspect-video w-full rounded-lg border border-white/10 object-cover" priority={index < 2} sizes="(min-width: 768px) 50vw, 100vw" unoptimized={/^https?:\/\//i.test(post.image)} />
+                    <Image src={post.image} alt={post.imageAlt} width={900} height={506} className="aspect-video w-full rounded-lg border border-white/10 object-cover" priority={index === 0} sizes="(min-width: 1152px) 536px, (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 32px)" unoptimized={/^https?:\/\//i.test(post.image) && !/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[^?#]+$/.test(post.image)} />
                   </Link>
                 )}
                 <div className={post.image ? 'mt-5' : ''}>
