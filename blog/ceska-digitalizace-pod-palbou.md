@@ -92,6 +92,10 @@ Nejde přitom pouze o parkování. Stejná otázka se týká zdravotnictví, šk
 
 Dne 11. prosince 2026 se dopady kybernetického incidentu dotkly i mého běžného života, když jsem si potřeboval vyzvednout předepsané léky. Ve výloze lékárny Dr.Max v Hradci Králové, v ulici S. K. Neumanna nedaleko hlavního nádraží, bylo vyvěšeno upozornění, které nemožnost načítat eRecepty prostřednictvím občanského průkazu výslovně spojovalo s kybernetickým útokem na Ministerstvo vnitra.
 
+![Upozornění ve výloze lékárny Dr.Max v Hradci Králové: kvůli kybernetickému útoku na Ministerstvo vnitra nelze načítat eRecepty přes občanský průkaz.](/images/blog/ceska-digitalizace-pod-palbou/drmax-hk-erecept.webp)
+
+*Upozornění ve výloze lékárny Dr.Max, S. K. Neumanna, Hradec Králové, 11. prosince 2026. Foto: Petr Vurm.*
+
 Z odborného hlediska je tento případ významný právě tím, že ukazuje dopady incidentu za hranicemi přímo dotčené infrastruktury. Upozornění lékárny se netýkalo úplného výpadku systému eRecept, nýbrž omezení jednoho ze způsobů jeho využití. Přesnou technickou příčinu nedostupnosti této integrační vazby nelze z upozornění samotného určit.
 
 Podle dokumentace Státního ústavu pro kontrolu léčiv lze léčiva standardně vyzvednout také pomocí samotného identifikátoru eReceptu, který pacient může obdržet například prostřednictvím SMS.[^erecept] V mém případě byl tento identifikátor k dispozici. Samotné upozornění tedy neznamenalo, že výdej předepsaných léků vůbec není možný.
