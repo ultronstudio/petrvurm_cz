@@ -8,7 +8,7 @@ imageCaption: "Ilustrační fotografie serverovny BalticServers; nezobrazuje inf
 imageCredit: "BalticServers.com / Wikimedia Commons (CC BY-SA 3.0)"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
 publishedAt: "2026-12-11"
-updatedAt: ""
+updatedAt: "2026-12-11"
 newsArticle: false
 topics:
   - "Bezpečnost"
@@ -87,6 +87,16 @@ Jestliže výpadek centrální vrstvy znemožní nejen elektronickou platbu, ale
 Digitalizace má občanům usnadňovat život. Neměla by však vytvářet nové technologické závislosti bez odpovídajících záložních mechanismů. Jestliže digitalizujeme i samotné alternativy k elektronickému vyřízení služby, můžeme vytvořit prostředí, ve kterém jediný infrastrukturní incident vyřadí prakticky všechny dostupné způsoby jejího využití.
 
 Nejde přitom pouze o parkování. Stejná otázka se týká zdravotnictví, školství, dopravy, veřejných registrů, úředních agend a dalších oblastí, ve kterých se digitální infrastruktura postupně stává nepostradatelnou součástí každodenního života.
+
+## Když se dopady útoku promítnou i do lékáren
+
+Dne 11. prosince 2026 se dopady kybernetického incidentu dotkly i mého běžného života, když jsem si potřeboval vyzvednout předepsané léky. Ve výloze lékárny Dr.Max v Hradci Králové, v ulici S. K. Neumanna nedaleko hlavního nádraží, bylo vyvěšeno upozornění, které nemožnost načítat eRecepty prostřednictvím občanského průkazu výslovně spojovalo s kybernetickým útokem na Ministerstvo vnitra.
+
+Z odborného hlediska je tento případ významný právě tím, že ukazuje dopady incidentu za hranicemi přímo dotčené infrastruktury. Upozornění lékárny se netýkalo úplného výpadku systému eRecept, nýbrž omezení jednoho ze způsobů jeho využití. Přesnou technickou příčinu nedostupnosti této integrační vazby nelze z upozornění samotného určit.
+
+Podle dokumentace Státního ústavu pro kontrolu léčiv lze léčiva standardně vyzvednout také pomocí samotného identifikátoru eReceptu, který pacient může obdržet například prostřednictvím SMS.[^erecept] V mém případě byl tento identifikátor k dispozici. Samotné upozornění tedy neznamenalo, že výdej předepsaných léků vůbec není možný.
+
+Právě existence alternativní cesty je příkladem provozní odolnosti: selhání jedné integrační vazby nemusí vyřadit celou službu. Současně však tento případ ukazuje, že výpadek státní digitální infrastruktury může ovlivnit i přístup ke zdravotní péči. Při navrhování veřejných informačních systémů je proto nutné posuzovat nejen jejich vlastní dostupnost, ale také dopady jejich nedostupnosti na další služby a občany, kteří je potřebují.
 
 ## Bezpečnost veřejné infrastruktury nekončí u státních serverů
 
@@ -251,3 +261,4 @@ Rozbitý kombajn lze opravit. K tomu je však zapotřebí nejen dostatek schopn�
 [^nku]: [Nejvyšší kontrolní úřad – II. souhrnná zpráva o digitalizaci veřejné správy ČR, leden 2026](https://www.nku.gov.cz/cz/publikace-a-dokumenty/ostatni-publikace/ii--souhrnna-zprava-o-digitalizaci-verejne-spravy-cr-id15327/)
 [^rvis]: [Vláda České republiky – Rada vlády pro informační společnost](https://vlada.gov.cz/cz/ppov/rvpis/rada-vlady-pro-informacni-spolecnost-198607/)
 [^sova]: [SOVA – Semantic Offline Verification Architecture, výzkumný a vývojový projekt autora](https://huggingface.co/ultronstudio/SOVA)
+[^erecept]: [SÚKL – O eReceptu](https://epreskripce.gov.cz/o-ereceptu/)
