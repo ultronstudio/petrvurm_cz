@@ -2,7 +2,7 @@
 slug: "ceska-digitalizace-pod-palbou"
 title: "Česká digitalizace pod palbou: Kybernetické útoky nejsou omluvou pro systémové selhávání státu"
 excerpt: "Série kybernetických incidentů otevírá otázku bezpečnosti, provozní odolnosti a odpovědnosti české veřejné správy. Odborný komentář k systémovým nedostatkům digitalizace i využívání odborných kapacit."
-image: "/images/blog/ceska-digitalizace-pod-palbou/drmax-hk-erecept.webp"
+image: "/images/blog/ceska-digitalizace-pod-palbou/drmax-hk-erecept-cover.webp"
 imageAlt: "Upozornění ve výloze lékárny Dr.Max v Hradci Králové: kvůli kybernetickému útoku na Ministerstvo vnitra nelze načítat eRecepty přes občanský průkaz."
 imageCaption: "Upozornění ve výloze lékárny Dr.Max, S. K. Neumanna, Hradec Králové, 11. prosince 2026."
 imageCredit: "Petr Vurm"
