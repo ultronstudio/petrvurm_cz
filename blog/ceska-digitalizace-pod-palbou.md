@@ -2,11 +2,11 @@
 slug: "ceska-digitalizace-pod-palbou"
 title: "Česká digitalizace pod palbou: Kybernetické útoky nejsou omluvou pro systémové selhávání státu"
 excerpt: "Série kybernetických incidentů otevírá otázku bezpečnosti, provozní odolnosti a odpovědnosti české veřejné správy. Odborný komentář k systémovým nedostatkům digitalizace i využívání odborných kapacit."
-image: "https://upload.wikimedia.org/wikipedia/commons/5/5d/BalticServers_data_center.jpg"
-imageAlt: "Řady počítačových serverů v modře osvětlené serverovně"
-imageCaption: "Ilustrační fotografie serverovny BalticServers; nezobrazuje infrastrukturu dotčenou popsanými incidenty. Snímek je zobrazen ve výřezu."
-imageCredit: "BalticServers.com / Wikimedia Commons (CC BY-SA 3.0)"
-imageCreditUrl: "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
+image: "/images/blog/ceska-digitalizace-pod-palbou/drmax-hk-erecept.webp"
+imageAlt: "Upozornění ve výloze lékárny Dr.Max v Hradci Králové: kvůli kybernetickému útoku na Ministerstvo vnitra nelze načítat eRecepty přes občanský průkaz."
+imageCaption: "Upozornění ve výloze lékárny Dr.Max, S. K. Neumanna, Hradec Králové, 11. prosince 2026."
+imageCredit: "Petr Vurm"
+imageCreditUrl: ""
 publishedAt: "2026-12-11"
 updatedAt: "2026-12-11"
 newsArticle: false
@@ -91,10 +91,6 @@ Nejde přitom pouze o parkování. Stejná otázka se týká zdravotnictví, šk
 ## Když se dopady útoku promítnou i do lékáren
 
 Dne 11. prosince 2026 se dopady kybernetického incidentu dotkly i mého běžného života, když jsem si potřeboval vyzvednout předepsané léky. Ve výloze lékárny Dr.Max v Hradci Králové, v ulici S. K. Neumanna nedaleko hlavního nádraží, bylo vyvěšeno upozornění, které nemožnost načítat eRecepty prostřednictvím občanského průkazu výslovně spojovalo s kybernetickým útokem na Ministerstvo vnitra.
-
-![Upozornění ve výloze lékárny Dr.Max v Hradci Králové: kvůli kybernetickému útoku na Ministerstvo vnitra nelze načítat eRecepty přes občanský průkaz.](/images/blog/ceska-digitalizace-pod-palbou/drmax-hk-erecept.webp)
-
-*Upozornění ve výloze lékárny Dr.Max, S. K. Neumanna, Hradec Králové, 11. prosince 2026. Foto: Petr Vurm.*
 
 Z odborného hlediska je tento případ významný právě tím, že ukazuje dopady incidentu za hranicemi přímo dotčené infrastruktury. Upozornění lékárny se netýkalo úplného výpadku systému eRecept, nýbrž omezení jednoho ze způsobů jeho využití. Přesnou technickou příčinu nedostupnosti této integrační vazby nelze z upozornění samotného určit.
 
@@ -250,7 +246,6 @@ Rozbitý kombajn lze opravit. K tomu je však zapotřebí nejen dostatek schopn�
 - Vlastní korespondence autora se sekretariátem RVIS ze dnů 9. listopadu a 2. prosince 2026 a korespondence se zahraničními bezpečnostními týmy.
 - Kesey, Ken: *One Flew Over the Cuckoo's Nest* (1962), česky *Vyhoďme ho z kola ven*.
 - Kafka, Franz: *Proměna* (1915).
-- Titulní fotografie: BalticServers.com, Wikimedia Commons, licence [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 *Text je autorským odborným komentářem vycházejícím z veřejně dostupných informací ke dni 11. prosince 2026, technických zkušeností a osobních zkušeností autora. Autorská hodnocení jsou odlišena od potvrzených skutečností. Dosud neprokázané souvislosti mezi jednotlivými bezpečnostními incidenty nejsou prezentovány jako fakta.*
 
