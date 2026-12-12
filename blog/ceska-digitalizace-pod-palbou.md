@@ -8,7 +8,7 @@ imageCaption: "Upozornění ve výloze lékárny Dr.Max, S. K. Neumanna, Hradec 
 imageCredit: "Petr Vurm"
 imageCreditUrl: ""
 publishedAt: "2026-12-11"
-updatedAt: "2026-12-11"
+updatedAt: "2026-12-12"
 newsArticle: false
 topics:
   - "Bezpečnost"
@@ -97,6 +97,22 @@ Z odborného hlediska je tento případ významný právě tím, že ukazuje dop
 Podle dokumentace Státního ústavu pro kontrolu léčiv lze léčiva standardně vyzvednout také pomocí samotného identifikátoru eReceptu, který pacient může obdržet například prostřednictvím SMS.[^erecept] V mém případě byl tento identifikátor k dispozici. Samotné upozornění tedy neznamenalo, že výdej předepsaných léků vůbec není možný.
 
 Právě existence alternativní cesty je příkladem provozní odolnosti: selhání jedné integrační vazby nemusí vyřadit celou službu. Současně však tento případ ukazuje, že výpadek státní digitální infrastruktury může ovlivnit i přístup ke zdravotní péči. Při navrhování veřejných informačních systémů je proto nutné posuzovat nejen jejich vlastní dostupnost, ale také dopady jejich nedostupnosti na další služby a občany, kteří je potřebují.
+
+### Aktualizace 12. prosince 2026: Od omezeného výdeje léčiv k odstavení samotného systému eRecept
+
+Pouhých několik hodin poté, co jsem osobně zdokumentoval omezení načítání elektronických receptů prostřednictvím občanského průkazu, se situace dále zhoršila. Státní ústav pro kontrolu léčiv v pátek 11. prosince ve 22 hodin preventivně odstavil samotný systém eRecept. Mimořádná odstávka trvala do šesté hodiny ranní následujícího dne, tedy celkem osm hodin.[^sukl-odstavka]
+
+Důvodem byly provozní odchylky identifikované při bezpečnostním monitoringu, které vyvolaly podezření na možný kybernetický útok. Zdravotnickým zařízením SÚKL doporučil po dobu nedostupnosti systému využívat listinné lékařské předpisy. Na víkend současně upozornil na možná omezení lékového záznamu, ePoukazu, Informačního systému zdravotnických prostředků a mobilních i webových aplikací eRecept.[^sukl-odstavka]
+
+Ještě v době původní publikace tohoto článku jsem poukazoval na existenci alternativního způsobu vyzvednutí léčiv prostřednictvím identifikátoru elektronického receptu. Během noční odstávky však nebylo možné využít ani standardní elektronický výdej prostřednictvím kódu z SMS. Elektronická alternativa je totiž závislá na dostupnosti centrálního systému, který musel být z bezpečnostních důvodů odstaven.
+
+Samotný postup SÚKL přitom nepovažuji automaticky za pochybení. Včasná detekce podezřelého chování a preventivní odstavení infrastruktury v době jejího nejnižšího využití mohou představovat odpovědný způsob řešení bezpečnostního incidentu. SÚKL ve svém vyjádření nepotvrdil úspěšnou kompromitaci systému ani přímou souvislost s útokem na Ministerstvo vnitra.
+
+Celá situace však znovu ukazuje, jak hluboko pronikla závislost společnosti na digitální infrastruktuře státu. Během několika dní se bezpečnostní incidenty a mimořádné odstávky dotkly vyřizování osobních dokladů, komunikace s veřejnou správou, parkování i dostupnosti elektronické preskripce.
+
+Za zvlášť pozoruhodné považuji, že při nedostupnosti elektronických receptů doporučil SÚKL návrat k obyčejnému papíru. Tedy právě k prostředku, jehož používání se stát prostřednictvím digitalizace dlouhodobě snaží omezovat. Nejde přitom o argument proti digitalizaci, ale o argument pro zachování funkčních alternativ nezávislých na dostupnosti centrální infrastruktury.
+
+**Digitalizace bez dostatečně nezávislých záložních mechanismů není modernizací v plném slova smyslu. Je vytvářením nové infrastrukturní závislosti, jejíž důsledky při selhání nesou především občané.**
 
 ## Bezpečnost veřejné infrastruktury nekončí u státních serverů
 
@@ -247,7 +263,7 @@ Rozbitý kombajn lze opravit. K tomu je však zapotřebí nejen dostatek schopn�
 - Kesey, Ken: *One Flew Over the Cuckoo's Nest* (1962), česky *Vyhoďme ho z kola ven*.
 - Kafka, Franz: *Proměna* (1915).
 
-*Text je autorským odborným komentářem vycházejícím z veřejně dostupných informací ke dni 11. prosince 2026, technických zkušeností a osobních zkušeností autora. Autorská hodnocení jsou odlišena od potvrzených skutečností. Dosud neprokázané souvislosti mezi jednotlivými bezpečnostními incidenty nejsou prezentovány jako fakta.*
+*Text je autorským odborným komentářem vycházejícím z veřejně dostupných informací ke dni 12. prosince 2026, technických zkušeností a osobních zkušeností autora. Autorská hodnocení jsou odlišena od potvrzených skutečností. Dosud neprokázané souvislosti mezi jednotlivými bezpečnostními incidenty nejsou prezentovány jako fakta.*
 
 [^dia]: [Digitální a informační agentura – Kybernetický útok na Portál občana, 29. listopadu 2026](https://www.dia.gov.cz/cs/aktuality/pokus-o-kyberneticky-utok-na-portal-obcana)
 [^ct-dia]: [ČT24 – Útok na Portál občana umožnila i neaktualizace jeho části, uvedl ředitel DIA](https://ct24.ceskatelevize.cz/clanek/domaci/utok-na-portal-obcana-umoznila-i-neaktualizace-casti-portalu-uvedl-reditel-dia-380130)
@@ -261,3 +277,4 @@ Rozbitý kombajn lze opravit. K tomu je však zapotřebí nejen dostatek schopn�
 [^rvis]: [Vláda České republiky – Rada vlády pro informační společnost](https://vlada.gov.cz/cz/ppov/rvpis/rada-vlady-pro-informacni-spolecnost-198607/)
 [^sova]: [SOVA – Semantic Offline Verification Architecture, výzkumný a vývojový projekt autora](https://huggingface.co/ultronstudio/SOVA)
 [^erecept]: [SÚKL – O eReceptu](https://epreskripce.gov.cz/o-ereceptu/)
+[^sukl-odstavka]: [SÚKL – Podezření na kybernetický útok na systém eRecept, 12. prosince 2026](https://sukl.gov.cz/dulezite-informace/podezreni-na-kyberneticky-utok-na-system-erecept/)
