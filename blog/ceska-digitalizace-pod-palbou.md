@@ -76,6 +76,22 @@ Preventivní odstavení infrastruktury může být správným a nezbytným rozho
 
 Jestliže stát digitalizuje služby, jejichž prostřednictvím občané plní své zákonné povinnosti nebo uplatňují svá práva, musí současně zajistit odpovídající úroveň jejich dostupnosti. Nemůže požadovat, aby se občané stále více spoléhali na elektronické systémy, a současně podceňovat jejich provozní odolnost.
 
+### Aktualizace 12. prosince 2026: Stát přiznává nedostatečnou segmentaci vlastní infrastruktury
+
+Další významné zjištění přineslo vyjádření Ministerstva vnitra citované serverem Lupa.cz. Podle něj některé systémy, které byly legislativně převedeny pod Digitální a informační agenturu, nadále využívají síť Ministerstva vnitra. Resort při reakci na incident preventivně odstavil celou svou síť a jako jeden z důvodů rozsáhlých dopadů na občany uvedl historicky nedostatečnou segmentaci. Podle ministerstva přitom samotný útok nesměřoval na základní registry ani agendové informační systémy.[^lupa-cnb-segmentace]
+
+Nejde tedy již pouze o mou odbornou hypotézu týkající se možných architektonických nedostatků. Nedostatečné technologické oddělení jako faktor přispívající k rozsahu odstávky veřejně identifikovalo samotné ministerstvo. Toto vyjádření však samo o sobě neumožňuje rekonstruovat skutečnou topologii sítě ani určit, která konkrétní opatření by v daném incidentu umožnila zachovat provoz jednotlivých služeb.
+
+Za mimořádně problematické považuji, pokud stát dokáže administrativně a legislativně převést odpovědnost za informační systémy na jinou instituci, avšak nedokáže odpovídajícím způsobem vyřešit jejich technologické oddělení a infrastrukturní závislosti. Legislativní změna totiž sama o sobě nezmění síťovou architekturu, nezajistí izolaci jednotlivých systémů ani nezmenší rozsah následků bezpečnostního incidentu. Síťová segmentace, řízení vzájemných závislostí a ověřené postupy izolace musí být součástí takové reorganizace, nikoliv úkolem odloženým na neurčito.
+
+K preventivním bezpečnostním opatřením se mezitím připojila také Česká národní banka, která podle svého vyjádření citovaného serverem Lupa.cz do odvolání omezila přístup ke svému webu a dalším systémům na Českou republiku a Slovensko.[^lupa-cnb-segmentace] Nejde o potvrzení napadení samotné ČNB, ale o preventivní reakci na aktuální bezpečnostní situaci.
+
+Geografické filtrování síťového provozu může být užitečným doplňkovým krizovým opatřením, například omezením části automatizovaného nežádoucího provozu. Nelze jej však považovat za náhradu kvalitní bezpečnostní architektury. Geografická poloha IP adresy sama o sobě nevypovídá o identitě, oprávněních ani důvěryhodnosti jejího uživatele. Současně může takové omezení zasáhnout i legitimní uživatele přistupující ze zahraničí.
+
+Současné události tak stále výrazněji odhalují rozdíl mezi administrativním řízením digitalizace a skutečným technickým řízením informačních systémů. Stát může vytvářet nové instituce, přesouvat kompetence a přijímat další legislativu. Pokud však těmto změnám neodpovídají změny technologické infrastruktury, zůstává výsledkem pouze administrativní reorganizace existujících technických problémů.
+
+**Rozbitý kombajn se nestane funkčním tím, že odpovědnost za jeho jednotlivé součásti rozdělíme mezi několik různých institucí.**
+
 ## Od občanských průkazů k parkovacím automatům
 
 Dne 11. prosince informoval server Lupa.cz o odstavení centrální části pražského systému zón placeného stání v důsledku kybernetického útoku. Výpadek znemožnil platby prostřednictvím mobilních aplikací a parkovacích automatů, vyřizování parkovacích oprávnění, jejich správu v klientské zóně i některé úkony na fyzických přepážkách. Podle správce systému nedošlo k úniku dat a řidiči nemají být po dobu výpadku postihováni za neuhrazené parkovné či chybějící oprávnění.
@@ -278,3 +294,4 @@ Rozbitý kombajn lze opravit. K tomu je však zapotřebí nejen dostatek schopn�
 [^sova]: [SOVA – Semantic Offline Verification Architecture, výzkumný a vývojový projekt autora](https://huggingface.co/ultronstudio/SOVA)
 [^erecept]: [SÚKL – O eReceptu](https://epreskripce.gov.cz/o-ereceptu/)
 [^sukl-odstavka]: [SÚKL – Podezření na kybernetický útok na systém eRecept, 12. prosince 2026](https://sukl.gov.cz/dulezite-informace/podezreni-na-kyberneticky-utok-na-system-erecept/)
+[^lupa-cnb-segmentace]: [Jan Sedlák, Lupa.cz – Česká národní banka omezuje přístup ke svým systémům, reaguje na hackerský útok vedený na stát](https://www.lupa.cz/aktuality/ceska-narodni-banka-omezuje-pristup-ke-svym-systemum-reaguje-na-hackersky-utok-vedeny-na-stat/)
