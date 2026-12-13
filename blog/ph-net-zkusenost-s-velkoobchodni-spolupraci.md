@@ -2,11 +2,11 @@
 slug: "ph-net-zkusenost-s-velkoobchodni-spolupraci"
 title: "„Takhle se business nedělá!“ Zákazník bez smlouvy, sporná faktura a telefonické ultimátum. Moje zkušenost s PH-NET"
 excerpt: "Při jednání o velkoobchodním využívání sítě PH-NET jsem obdržel spornou fakturu na 5 178,80 Kč za instalaci. Místo vyjasnění všech okolností následovalo ultimátum ohledně telefonátu a oznámení o stornování faktury."
-image: ""
-imageAlt: ""
-imageCaption: ""
-imageCredit: ""
-imageCreditUrl: ""
+image: "https://upload.wikimedia.org/wikipedia/commons/0/0b/CableFree-Point-to-Multipoint-Rotterdam-Europe.jpg"
+imageAlt: "Sektorové antény základnové stanice bezdrátového poskytovatele internetu v Rotterdamu"
+imageCaption: "Ilustrační fotografie základnové stanice bezdrátového ISP v Rotterdamu. Nezobrazuje infrastrukturu PH-NET ani PVNET."
+imageCredit: "Millsbi / Wikimedia Commons (CC BY-SA 4.0)"
+imageCreditUrl: "https://commons.wikimedia.org/wiki/File:CableFree-Point-to-Multipoint-Rotterdam-Europe.jpg"
 publishedAt: "2026-12-13"
 updatedAt: ""
 newsArticle: false
@@ -325,3 +325,6 @@ Raději budu budovat PVNET pomaleji, než abych své podnikání postavil na spo
 ## Dokumentační podklady
 
 Článek vychází z mé vlastní obchodní komunikace: SMS a MMS zpráv z období července až prosince 2026, e-mailové korespondence z 12. a 13. prosince 2026, faktury PH-NET č. 212607343 ze dne 12. prosince 2026 a screenshotu SMS ze dne 13. prosince 2026 v 15:51. Citované pasáže reprodukují původní znění zpráv včetně pravopisu. Neveřejné údaje potenciálních zákazníků, přístupové údaje a neveřejné obchodní dokumenty dalších poskytovatelů nejsou součástí článku.
+
+
+Titulní ilustrační fotografie: [CableFree-Point-to-Multipoint-Rotterdam-Europe.jpg](https://commons.wikimedia.org/wiki/File:CableFree-Point-to-Multipoint-Rotterdam-Europe.jpg), autor Millsbi, Wikimedia Commons, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Fotografie nebyla obsahově upravena a nesouvisí s popisovaným případem.
