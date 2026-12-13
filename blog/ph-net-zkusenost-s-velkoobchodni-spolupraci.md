@@ -1,7 +1,7 @@
 ---
 slug: "ph-net-zkusenost-s-velkoobchodni-spolupraci"
 title: "„Takhle se business nedělá!“ Zákazník bez smlouvy, sporná faktura a telefonické ultimátum. Moje zkušenost s PH-NET"
-excerpt: "Při jednání o velkoobchodním využívání sítě PH-NET jsem obdržel spornou fakturu na 5 178,80 Kč za instalaci. Místo vyjasnění všech okolností následovalo ultimátum ohledně telefonátu a oznámení o stornování faktury."
+excerpt: "Nejdříve mi oznámil, že mám zákazníka. Téhož dne mi vyfakturoval jeho instalaci za 5 178,80 Kč s upozorněním na penále odpovídající při jednoduchém ročním přepočtu 182,5 % původní částky. Když jsem chtěl vědět, kdo je zákazníkem, co jsem údajně objednal a na základě čeho mám platit, dočkal jsem se poučování o podnikání. Nakonec označil mé požadavky za nesmysly a podmínil další komunikaci telefonickým hovorem."
 image: "https://upload.wikimedia.org/wikipedia/commons/0/0b/CableFree-Point-to-Multipoint-Rotterdam-Europe.jpg"
 imageAlt: "Sektorové antény základnové stanice bezdrátového poskytovatele internetu v Rotterdamu"
 imageCaption: "Ilustrační fotografie základnové stanice bezdrátového ISP v Rotterdamu. Nezobrazuje infrastrukturu PH-NET ani PVNET."
@@ -24,10 +24,6 @@ keywords:
 draft: false
 index: true
 ---
-
-*Autorský komentář a popis vlastní zkušenosti s velkoobchodním jednáním. Stav ke dni 13. prosince 2026.*
-
-**Nejdříve mi oznámil, že mám zákazníka. Téhož dne mi vyfakturoval jeho instalaci za 5 178,80 Kč s upozorněním na penále odpovídající při jednoduchém ročním přepočtu 182,5 % původní částky. Když jsem chtěl vědět, kdo je zákazníkem, co jsem údajně objednal a na základě čeho mám platit, dočkal jsem se poučování o podnikání. Nakonec označil mé požadavky za nesmysly a podmínil další komunikaci telefonickým hovorem.**
 
 Tak vypadala moje dosavadní zkušenost s Petrem Hankou, podnikajícím pod označením PH-NET, se kterým jsem chtěl navázat velkoobchodní spolupráci v oblasti poskytování internetového připojení.
 
